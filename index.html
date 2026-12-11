@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Target River creative brief</title>
-<meta name="claude:search" content="A long-form brief on rebuilding a K-12 school enrollment agency's ad templates around sourced proof and real voices. It has an executive summary, stat callout cards with sources, a numbered UX/UI audit of real ads with measurements, and a full report on template families, intake, AI workflow, tooling, testing and compliance. Editorial layout in Instrument Serif and Oxygen on a lavender-grey ground with a sidebar of numbered sections.">
+<meta name="claude:search" content="A creative brief for a K-12 school enrollment agency: an executive summary, sourced stat callouts, an audit of one ad per channel with rebuilt mocks in the agency's brand, and a report in expandable parts on the market, parents, stats over quotes, the Copy Entry Sheet, folders and designer handoff, prompts for copy, legal and compliance, and a test. Editorial layout in Instrument Serif and Oxygen on a lavender-grey ground with a numbered sidebar.">
 <link rel="preload" href="fonts/oxygen-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE   work: a brief to read alone and to walk a client through on a shared screen
-   IDEA    a Marginalia post on zoeallgaier.com: 680px column, sidebar of numbered parts
-   PICTURE the audit's real ads and measurements, plus a now/fixed pair of ad mocks
+   IDEA    a Marginalia post on zoeallgaier.com, opened wide: 1160px page, 48rem reading measure, sidebar of numbered parts
+   PICTURE one real ad per channel, measured, beside its rebuild in Target River's brand
    COLOUR  base.css tokens, #e1e1e8 ground, #1f1f28 ink, a violet drawn from the ink's cast for cues
    TYPE    Instrument Serif carries the human, Oxygen 300 carries the system
    LAYOUT  laptop: sidebar left, column centered; phone: one column, floating tab bar */
@@ -21,6 +21,10 @@
 @font-face { font-family: 'Oxygen'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/oxygen-300.woff2) format('woff2'); }
 @font-face { font-family: 'Oxygen'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/oxygen-400.woff2) format('woff2'); }
 @font-face { font-family: 'Oxygen'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/oxygen-700.woff2) format('woff2'); }
+/* Target River's brand fonts, for the rebuilt ads only */
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/montserrat-800.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/roboto-400.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/roboto-700.woff2) format('woff2'); }
 
 /* —— Tokens —— */
 :root {
@@ -33,30 +37,60 @@
   --stripe: light-dark(#5a46a8, #b4a5f5);
   --sidebar-w: clamp(15rem, 19vw, 18.5rem);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type: seven steps. Display xl and up in Instrument Serif; md and lg carry prose; sm and xs carry cards, tables and labels */
+  --fs-xs: 0.8125rem;                                   /* 13  labels, captions, sources, meta */
+  --fs-sm: 0.9375rem;                                   /* 15  cards, tables, definitions */
+  --fs-md: clamp(1rem, 0.35vw + 0.9rem, 1.125rem);      /* 16–18  body */
+  --fs-lg: clamp(1.125rem, 0.6vw + 0.95rem, 1.375rem);  /* 18–22  deck, lede */
+  --fs-xl: clamp(1.5rem, 1vw + 1.15rem, 1.875rem);      /* 24–30  h3, pull quote */
+  --fs-2xl: clamp(2rem, 2.2vw + 1.3rem, 3rem);          /* 32–48  h2, stats */
+  --fs-3xl: clamp(2.5rem, 4vw + 1.25rem, 4.25rem);      /* 40–68  title */
+  --lh-tight: 1.05;
+  --lh-head: 1.2;
+  --lh-ui: 1.55;
+  --lh-body: 1.7;
+
+  /* Space: one scale, half-rem based */
+  --sp-2xs: 0.25rem;
+  --sp-xs: 0.5rem;
+  --sp-sm: 0.75rem;
+  --sp-md: 1rem;
+  --sp-lg: 1.5rem;
+  --sp-xl: 2rem;
+  --sp-2xl: 3rem;
+  --sp-3xl: 4rem;
+  --sp-section: clamp(3rem, 5vw, 4.5rem);
+
+  /* Grid: 12 columns, one gutter. Equal-column grids with this gutter land on the same lines */
+  --gutter: clamp(1.25rem, 2.2vw, 2rem);
+  --page-pad: clamp(1.25rem, 4vw, 3rem);
+  --measure: calc((200% - var(--gutter)) / 3);          /* 8 of 12 columns */
+  --measure-wide: calc((500% - var(--gutter)) / 6);     /* 10 of 12 columns */
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 
 /* —— Base —— */
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--sp-lg); }
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
   font-family: 'Oxygen', system-ui, sans-serif;
   font-weight: 300;
-  line-height: 1.6;
+  line-height: var(--lh-ui);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 img { max-width: 100%; }
 a { color: inherit; }
 .skip-link { position: absolute; left: -999px; top: 0; }
-.skip-link:focus { left: 1rem; top: 1rem; z-index: 300; background: var(--bg); padding: 0.5rem 1rem; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 300; background: var(--bg); padding: var(--sp-xs) var(--sp-md); }
 .meta, .meta-sep { color: var(--muted); }
 .meta-sep { opacity: 0.75; }
-kbd { font: 400 0.75rem 'Oxygen', sans-serif; border: 1px solid var(--rule); border-radius: 4px; padding: 0 0.35rem; }
+kbd { font: 400 0.9em 'Oxygen', sans-serif; border: 1px solid var(--rule); border-radius: 4px; padding: 0 0.35em; }
 
 /* —— Nav: sidebar on laptops —— */
 nav { z-index: 100; }
@@ -68,9 +102,9 @@ nav { z-index: 100; }
 @media (min-width: 769px) {
   nav {
     position: fixed;
-    top: 0.75rem; left: 0.75rem; bottom: 0.75rem;
+    top: var(--sp-sm); left: var(--sp-sm); bottom: var(--sp-sm);
     width: var(--sidebar-w);
-    padding: 1.4rem 0.75rem;
+    padding: var(--sp-lg) var(--sp-sm);
     border: 1px solid var(--rule);
     border-radius: 14px;
     background: color-mix(in srgb, var(--bg) 82%, transparent);
@@ -78,33 +112,34 @@ nav { z-index: 100; }
     backdrop-filter: blur(35px);
     overflow-y: auto;
   }
-  .nav-logo { display: inline-block; margin: 0 0.75rem 1.5rem; }
-  .nav-links { display: flex; flex-direction: column; gap: 1px; }
+  .nav-logo { display: inline-block; margin: 0 var(--sp-sm) var(--sp-lg); }
+  .nav-links { display: flex; flex-direction: column; gap: 2px; }
   .nav-head {
-    margin: 0 0 0.3rem;
-    padding: 0.3rem 0.75rem 0.4rem;
+    margin: 0 0 var(--sp-xs);
+    padding: 0 var(--sp-sm);
     font-family: 'Instrument Serif', serif;
     font-style: italic;
-    font-size: 2rem;
-    line-height: 1.05;
+    font-size: var(--fs-xl);
+    line-height: var(--lh-tight);
     letter-spacing: -0.01em;
   }
   .nav-links > a {
     display: flex;
     align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.45rem 0.75rem;
+    gap: var(--sp-sm);
+    padding: var(--sp-xs) var(--sp-sm);
     border-radius: 0.9rem;
-    font-size: 0.9375rem;
-    line-height: 1.2;
+    font-size: var(--fs-sm);
+    line-height: var(--lh-head);
     transition: background-color 0.2s;
   }
-  .nav-num { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .nav-num { flex: none; width: 1.25rem; font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
   .nav-links > a:hover, .nav-links > a.is-active { background: color-mix(in srgb, var(--text) 7%, transparent); }
-  .nav-subs { display: flex; flex-direction: column; margin: 0.25rem 0 0 2.3rem; border-left: 1px solid var(--rule); }
-  .nav-sub { padding: 0.28rem 0.75rem; font-size: 0.8125rem; color: var(--muted) !important; transition: color 0.2s; }
+  /* the rule lines up with the labels above it */
+  .nav-subs { display: flex; flex-direction: column; margin: var(--sp-2xs) 0 0 calc(var(--sp-sm) * 2 + 1.25rem); border-left: 1px solid var(--rule); }
+  .nav-sub { padding: var(--sp-2xs) var(--sp-sm); font-size: var(--fs-xs); line-height: var(--lh-ui); color: var(--muted) !important; transition: color 0.2s; }
   .nav-sub:hover, .nav-sub.is-active { color: var(--text) !important; }
-  main { margin-left: calc(var(--sidebar-w) + 1.5rem); }
+  main { margin-left: calc(var(--sidebar-w) + var(--sp-lg)); }
 }
 
 /* —— Nav: floating tab bar on phones —— */
@@ -112,8 +147,8 @@ nav { z-index: 100; }
   nav {
     position: fixed;
     left: 50%; translate: -50% 0;
-    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
-    padding: 0.3rem;
+    bottom: calc(var(--sp-md) + env(safe-area-inset-bottom, 0px));
+    padding: var(--sp-2xs);
     border: 1px solid var(--rule);
     border-radius: 999px;
     background: color-mix(in srgb, var(--bg) 80%, transparent);
@@ -122,187 +157,292 @@ nav { z-index: 100; }
   }
   .nav-logo, .nav-head, .nav-num, .nav-label, .nav-subs { display: none; }
   .nav-links { display: flex; gap: 2px; }
-  .nav-links > a { padding: 0.6rem 0.95rem; border-radius: 999px; font-size: 0.875rem; display: block; min-height: 44px; }
+  .nav-links > a { padding: var(--sp-sm) var(--sp-md); border-radius: 999px; font-size: var(--fs-xs); line-height: 1.2; display: block; min-height: 44px; }
   .nav-short { display: inline; }
   .nav-links > a.is-active { background: color-mix(in srgb, var(--text) 10%, transparent); }
   main { padding-bottom: 5rem; }
 }
 
-/* —— Post —— */
-.post-wrap { max-width: 680px; margin: 0 auto; padding: 5rem 2rem 6rem; }
+/* —— Page and grid ——
+   One 70rem content box, 12 columns, one gutter.
+   Prose runs 8 columns. Card rows run 12, split 3 or 4 up, so their edges land on the same column lines.
+   Below 50rem of content, prose takes the full width and rows step down. */
+.post-wrap { container: wrap / inline-size; max-width: calc(70rem + var(--page-pad) * 2); margin: 0 auto; padding: var(--sp-section) var(--page-pad) var(--sp-3xl); }
+.deck, .part > p, .part > h3, .sub-body > p, .sub-body > h4, .sub-body > ul, .sub-body > blockquote, .two, .sum-d { max-width: var(--measure); }
+.post-title, .part > h2 { max-width: var(--measure-wide); }
+.grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(var(--sp-xl), 4vw, var(--sp-2xl)) var(--gutter); }
+.grid.n4 { --n: 4; }
+
+/* —— Opening —— */
 .post-title {
   font-family: 'Instrument Serif', serif;
   font-weight: 400;
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-size: var(--fs-3xl);
   letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin: 0 0 1.5rem;
+  line-height: var(--lh-tight);
+  margin: 0 0 var(--sp-lg);
   text-wrap: balance;
 }
-.post-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: baseline; font-size: 0.8125rem; color: var(--muted); margin-bottom: 1.5rem; }
+.post-meta { display: flex; flex-wrap: wrap; gap: var(--sp-xs); align-items: baseline; font-size: var(--fs-xs); color: var(--muted); margin-bottom: var(--sp-xl); }
 .post-type, .part-label .type { color: var(--type); font-weight: 400; }
+.deck, .lede { font-size: var(--fs-lg); line-height: 1.6; text-wrap: pretty; }
 .deck {
-  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-  line-height: 1.65;
   color: color-mix(in srgb, var(--text) 82%, transparent);
-  margin: 0 0 3rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid var(--rule);
+  margin: 0;
 }
-.post-body { font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.75; }
-.post-body p { margin: 0 0 1.5em; }
+
+/* —— Prose —— */
+.post-body { font-size: var(--fs-md); line-height: var(--lh-body); }
+.post-body p { margin: 0 0 var(--sp-lg); }
 .post-body b, .post-body strong { font-weight: 700; }
 .post-body a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s; }
 .post-body a:hover { color: var(--type); text-decoration-color: var(--type); }
+.post-body .lede { margin-bottom: var(--sp-2xl); }
 
-.part { padding-top: 4rem; margin-top: 4rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
-.part:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
-.part-label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.8125rem; color: var(--muted); margin: 0 0 0.75rem !important; }
+.part { padding-top: var(--sp-section); margin-top: var(--sp-section); border-top: 1px solid var(--rule); scroll-margin-top: var(--sp-md); }
+.post-body .part-label { display: flex; gap: var(--sp-xs); align-items: baseline; font-size: var(--fs-xs); line-height: var(--lh-ui); color: var(--muted); margin: 0 0 var(--sp-md); }
 .post-body h2 {
   font-family: 'Instrument Serif', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-size: var(--fs-2xl);
   letter-spacing: -0.025em;
-  line-height: 1.15;
-  margin: 0 0 1.5rem;
+  line-height: 1.1;
+  margin: 0 0 var(--sp-xl);
   text-wrap: balance;
 }
 .post-body h3 {
   font-family: 'Instrument Serif', serif;
   font-weight: 400;
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  line-height: 1.2;
-  margin: 2.5rem 0 1rem;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.01em;
+  line-height: var(--lh-head);
+  margin: var(--sp-2xl) 0 var(--sp-lg);
   text-wrap: balance;
 }
-.post-body h4 { font-weight: 700; font-size: 0.95rem; margin: 1.75rem 0 0.4rem; }
-.lede { font-size: clamp(1.08rem, 1.7vw, 1.25rem); }
+.post-body h4 { font-weight: 700; font-size: var(--fs-md); line-height: 1.4; margin: var(--sp-2xl) 0 var(--sp-xs); }
+.hint, .note { font-size: var(--fs-xs); line-height: var(--lh-ui); color: var(--muted); }
 
-/* —— Executive summary —— */
-.pts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 2rem; }
-.pts h4 { margin-top: 1rem; }
-.pts p { font-size: 0.97rem; line-height: 1.65; margin: 0; color: color-mix(in srgb, var(--text) 84%, transparent); }
-.decide, .callout, .finding {
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-}
-.decide { margin-top: 2.75rem; padding: 1.75rem 2rem 1rem; }
-.decide h3 { margin-top: 0 !important; }
-.decide ol { padding-left: 1.3em; font-size: 0.98rem; }
-.decide li { margin-bottom: 0.6em; }
-.decide .why { display: block; font-size: 0.88rem; color: var(--muted); }
-.decide li::marker { color: var(--type); font-family: 'Instrument Serif', serif; font-size: 1.15em; }
+/* —— Card rows: a rule on top, no box ——
+   Used by the summary points, stat callouts, finding notes and test arms */
+.pt, .finding dl > div, .arms > div { border-top: 1px solid var(--rule); padding-top: var(--sp-md); }
+.post-body .pts h4 { font-size: var(--fs-sm); line-height: var(--lh-ui); margin: 0 0 var(--sp-2xs); }
+.post-body .pts p { font-size: var(--fs-sm); line-height: 1.65; margin: 0; color: color-mix(in srgb, var(--text) 84%, transparent); }
 
 /* —— Callouts —— */
-.callouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; }
-.callout { padding: 1.4rem 1.5rem 1.2rem; display: flex; flex-direction: column; }
+/* Stats get a hairline card, so each number reads as one object */
+.callouts.grid { gap: var(--gutter); }
+.callout { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 8px; padding: var(--sp-lg) var(--sp-lg) var(--sp-md); }
 .post-body .callout .big {
   font-family: 'Instrument Serif', serif;
-  font-size: clamp(2.6rem, 6vw, 3.4rem);
+  font-size: var(--fs-2xl);
   line-height: 1;
   letter-spacing: -0.02em;
-  margin: 0 0 0.6rem;
+  margin: 0 0 var(--sp-sm);
   white-space: nowrap;
 }
-.post-body .callout .what { font-size: 0.95rem; line-height: 1.55; margin: 0 0 1rem; color: color-mix(in srgb, var(--text) 86%, transparent); }
-.post-body .callout .src { font-size: 0.78rem; line-height: 1.45; color: var(--muted); margin: auto 0 0; }
+.post-body .callout .what { font-size: var(--fs-sm); line-height: 1.6; margin: 0 0 var(--sp-md); color: color-mix(in srgb, var(--text) 86%, transparent); }
+.post-body .callout .src { font-size: var(--fs-xs); line-height: 1.45; color: var(--muted); margin: auto 0 0; }
 .post-body .callout .src a { color: var(--muted); }
 
-/* —— Audit findings —— */
-.hint { font-size: 0.875rem; color: var(--muted); }
-.post-body h3.sub { margin-top: 3rem; }
-.finding { padding: 1.75rem 1.75rem 1.25rem; margin: 1.5rem 0; scroll-margin-top: 1.25rem; }
-.finding header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.8125rem; }
-.finding .code { font-family: 'Instrument Serif', serif; font-size: 1.5rem; line-height: 1; color: var(--type); }
-.sev { border: 1px solid var(--rule); border-radius: 999px; padding: 0.1rem 0.65rem; font-size: 0.75rem; font-weight: 400; }
-.sev-high { color: var(--type); border-color: var(--type); }
-.sev-medium { color: var(--text); }
-.sev-low { color: var(--muted); }
-.sev-keep { background: color-mix(in srgb, var(--text) 8%, transparent); border-color: transparent; }
+/* —— Audit findings: ruled, not boxed, so figures sit on the page grid —— */
+.post-body .hint { margin-bottom: 0; }
+.finding { margin-top: var(--sp-3xl); padding-top: var(--sp-xl); border-top: 1px solid var(--text); scroll-margin-top: var(--sp-lg); }
+.finding header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-sm); font-size: var(--fs-xs); line-height: 1; }
+.finding .code { font-family: 'Instrument Serif', serif; font-size: var(--fs-xl); line-height: 1; color: var(--type); font-variant-numeric: tabular-nums; }
+.sev { border: 1px solid var(--rule); border-radius: 999px; padding: var(--sp-2xs) var(--sp-sm); font-weight: 400; }
+.chan { color: var(--type); border-color: var(--type); }
 .finding .area { color: var(--muted); }
-.post-body .finding h3 { margin: 0.6rem 0 1.25rem; }
-.figs { display: grid; gap: 1rem; margin: 0 0 0.5rem; }
-.figs.n1 figure:not(.phone) img { width: auto; max-width: 100%; max-height: 460px; }
-.figs.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.post-body .finding h3 { margin: var(--sp-md) 0 var(--sp-xl); }
 .post-body figure { margin: 0; }
 .post-body figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
-.post-body figure.actual img { width: auto; image-rendering: auto; }
-.post-body figure.phone img { width: min(100%, 390px); padding: 10px; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
-.post-body figcaption { margin-top: 0.55rem; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
-.finding dl { margin: 1.25rem 0 0; }
-.finding dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
-.finding dt { font-size: 0.8125rem; font-weight: 400; color: var(--muted); padding-top: 0.2rem; }
-.finding dd { margin: 0; font-size: 0.97rem; line-height: 1.65; }
+.post-body figure.actual img { width: auto; }
+.post-body figcaption { margin: 0 0 var(--sp-sm); font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; }
+.post-body .pair figcaption.fixed-cap { color: var(--type); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-xl) var(--gutter); align-items: start; }
+.finding dl { margin: var(--sp-2xl) 0 0; }
+.finding dt { font-size: var(--fs-xs); font-weight: 400; color: var(--muted); margin-bottom: var(--sp-xs); line-height: var(--lh-ui); }
+.finding dd { margin: 0; font-size: var(--fs-sm); line-height: 1.65; }
+.post-body .finding + p { margin-top: var(--sp-3xl); padding-top: var(--sp-xl); border-top: 1px solid var(--text); }
+.post-body .note { margin-top: var(--sp-md); }
 
-/* —— Ad mocks (container units so they scale with the column) —— */
-.mocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-.mocks figure { container-type: inline-size; margin: 0; }
-.mocks figcaption { margin: 0 0 0.55rem !important; }
-.ad { aspect-ratio: 1 / 1; position: relative; overflow: hidden; border-radius: 4px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.2; }
-.ad.now { background: #20306b; color: #fff; padding: 7cqi; display: flex; flex-direction: column; gap: 4cqi; }
-.ad.now .logo { display: flex; align-items: center; gap: 2cqi; font-weight: 800; font-size: 4.6cqi; }
-.ad.now .logo i { width: 9cqi; height: 9cqi; border-radius: 50%; background: #f5c518; display: block; }
-.ad.now .hl { font-weight: 900; font-size: 10.5cqi; line-height: 1.02; color: #f5c518; }
-.ad.now ul { list-style: none; margin: 0; padding: 0; font-size: 4.6cqi; line-height: 1.5; }
-.ad.now .btn { margin-top: auto; align-self: flex-start; background: #f26b1d; font-weight: 900; padding: 0.6em 1.2em; font-size: 5cqi; }
-.ad.now .spark { position: absolute; color: #f5c518; font-size: 6cqi; }
-.ad.now .s1 { right: 9%; top: 8%; }
-.ad.now .s2 { right: 22%; top: 30%; font-size: 3.6cqi; }
-.ad.voice { background: #f4efe6; color: #17332a; display: grid; grid-template-rows: 44% 1fr; }
-.ad.voice .photo { background: linear-gradient(160deg, #c9b79a, #8e7b5f); position: relative; }
-.ad.voice .photo span { position: absolute; left: 6%; bottom: 8%; font: 300 3.4cqi 'Oxygen', sans-serif; color: #f4efe6; background: rgba(23, 51, 42, 0.6); padding: 0.3em 0.8em; border-radius: 999px; }
-.ad.voice .body { padding: 4.5cqi 6cqi 5cqi; display: flex; flex-direction: column; gap: 1.8cqi; min-height: 0; }
-.ad.voice q { font-family: 'Instrument Serif', Georgia, serif; font-size: 7.4cqi; line-height: 1.08; }
-.ad.voice .who { font-size: 3.7cqi; opacity: 0.8; }
-.ad.voice .fact { font-size: 4.1cqi; font-weight: 600; margin-top: auto; }
-.ad.voice .btn { background: #17332a; color: #f4efe6; align-self: flex-start; padding: 0.5em 1em; font-size: 4.1cqi; font-weight: 600; border-radius: 3px; }
-.note { font-size: 0.8125rem; color: var(--muted); margin-top: 0.9rem !important; }
+/* —— Rebuilt ads in Target River's brand mode (container units so they scale) —— */
+.trw { container-type: inline-size; width: 100%; }
+.trw.w300 { width: 300px; max-width: 100%; }
+.trw.w320 { width: 320px; max-width: 100%; margin-top: 1rem; }
+.trw.w380 { width: 380px; max-width: 100%; }
+.tr {
+  --navy: #0e2d4b; --green: #78be43; --blue: #1798d2; --cyan: #29bdef; --mist: #f2f5f7; --sub: #3d5873;
+  position: relative; overflow: hidden; border-radius: 4px;
+  background: #fff; color: var(--navy);
+  font-family: 'Roboto', system-ui, sans-serif; font-weight: 400; line-height: 1.25;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.tr .hd { font-family: 'Montserrat', 'Roboto', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; }
+.tr q { quotes: '\201C' '\201D'; }
+.tr-photo { position: relative; background: linear-gradient(160deg, #c9b79a, #8e7b5f); }
+.tr-photo > span, .tv-tag { position: absolute; left: 4cqi; top: 4cqi; font-size: max(9px, 2.6cqi); color: #fff; background: rgba(14, 45, 75, 0.72); padding: 0.3em 0.8em; border-radius: 999px; }
+.tr-wave { height: 1.4cqi; min-height: 3px; background: linear-gradient(90deg, var(--green), var(--blue) 70%, var(--cyan)); }
+.tr-btn { display: inline-block; align-self: flex-start; background: var(--green); color: var(--navy); font-weight: 700; padding: 0.75em 1.1em; border-radius: 4px; line-height: 1.2; white-space: nowrap; }
+.tr-logo { display: flex; align-items: center; gap: 0.5em; font-weight: 700; }
+.tr-logo i { flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; display: block;
+  background: radial-gradient(circle, var(--green) 0 20%, #fff 21% 38%, var(--blue) 39% 60%, #fff 61% 70%, var(--cyan) 71%); }
 
-/* —— Report blocks —— */
-.sub-part { scroll-margin-top: 1.25rem; }
-.subnum { font-family: 'Oxygen', sans-serif; font-size: 0.8125rem; color: var(--type); margin-right: 0.75rem; vertical-align: 0.35em; font-weight: 400; }
-.scroll { overflow-x: auto; margin: 1rem 0 2rem; }
-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; line-height: 1.55; }
-th { font-weight: 400; color: var(--muted); text-align: left; border-bottom: 1px solid var(--text); padding: 0.5rem 0.9rem 0.5rem 0; vertical-align: bottom; }
-td { border-bottom: 1px solid var(--rule); padding: 0.8rem 0.9rem 0.8rem 0; vertical-align: top; }
-td:first-child { font-family: 'Instrument Serif', serif; font-size: 1.15rem; line-height: 1.25; min-width: 6.5rem; }
+/* Meta, Voice */
+.tr-voice { aspect-ratio: 1 / 1; display: grid; grid-template-rows: 44% auto 1fr; }
+.v-body { padding: 4.5cqi 6cqi 5.5cqi; display: flex; flex-direction: column; gap: 2cqi; min-height: 0; }
+.v-body .tr-logo { font-size: 3.4cqi; }
+.v-body q, .v-stat { font-size: 6.6cqi; }
+.v-who { font-size: 3.4cqi; color: var(--sub); }
+.v-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 3cqi; }
+.v-fact { font-size: 3.5cqi; font-weight: 700; line-height: 1.3; }
+.v-fact { flex: 1; }
+.v-foot .tr-btn { font-size: 3.9cqi; padding: 0.8em 0.95em; }
+
+/* Display, Proof */
+.tr-d300 { aspect-ratio: 6 / 5; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 0 7cqi 7cqi; gap: 1.6cqi; }
+.tr-d300 .tr-wave { margin: 0 -7cqi 4cqi; }
+.tr-d300 .tr-logo { font-size: 4.4cqi; }
+.tr-d300 .tr-logo i, .tr-d320 .tr-logo i, .tv-bug i, .tr-pc .tr-logo i { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.d-num { font-size: 21cqi; color: var(--green); margin-top: 1cqi; }
+.d-line { font-size: 7cqi; }
+.d-src { font-size: 4cqi; color: #c3cbd3; }
+.tr-d300 .tr-btn { margin-top: auto; font-size: 5cqi; }
+.tr-d320 { aspect-ratio: 16 / 5; background: var(--navy); color: #fff; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4cqi; padding: 0 4.5cqi; }
+.tr-d320 .tr-logo { font-size: 6.5cqi; }
+.tr-d320 .hd { font-size: 5.8cqi; }
+.tr-d320 .hd span { color: var(--green); }
+.tr-d320 .tr-btn { font-size: 4.6cqi; align-self: center; }
+
+/* Direct mail, Proof */
+.tr-pc { aspect-ratio: 11 / 6; display: grid; grid-template-columns: 60% 40%; background: var(--mist); }
+.pc-left { padding: 4cqi 5cqi 3.5cqi; display: flex; flex-direction: column; gap: 0.9cqi; min-height: 0; }
+.pc-left .tr-logo { font-size: 2.2cqi; margin-bottom: 0.8cqi; }
+.pc-num { font-size: 10cqi; line-height: 0.95; }
+.pc-line { font-size: 3.7cqi; }
+.pc-src { font-size: 1.8cqi; color: var(--sub); }
+.pc-left .tr-wave { width: 30%; height: 0.8cqi; margin: 1cqi 0; border-radius: 99px; }
+.pc-dates { font-size: 2.1cqi; line-height: 1.45; }
+.pc-cta { margin-top: auto; display: flex; align-items: center; gap: 2cqi; font-size: 2.1cqi; line-height: 1.35; }
+.qr { width: 7.5cqi; height: 7.5cqi; flex: none; background: repeating-conic-gradient(var(--navy) 0 25%, #fff 0 50%) 0 0 / 1.8cqi 1.8cqi; outline: 0.6cqi solid #fff; }
+.pc-right { background: #fff; border-left: 1px dashed #c3cbd3; position: relative; }
+.pc-ind { position: absolute; right: 3.5cqi; top: 3.5cqi; border: 1px solid var(--navy); padding: 0.8cqi 1.4cqi; font-size: 1.35cqi; line-height: 1.35; text-align: center; letter-spacing: 0.04em; }
+.pc-addr { position: absolute; left: 5cqi; top: 52%; font-size: 1.9cqi; line-height: 1.5; color: var(--sub); }
+
+/* Email, Letter */
+.tr-em { font-size: 3.9cqi; }
+.em-chrome { background: var(--mist); padding: 3.5cqi 5.5cqi; font-size: 3.4cqi; line-height: 1.45; color: var(--sub); }
+.em-chrome b { color: var(--navy); }
+.em-body { padding: 5.5cqi 6.5cqi 6.5cqi; }
+.em-body .tr-logo { font-size: 3.6cqi; margin-bottom: 4cqi; }
+.post-body .em-body p { margin: 0 0 1em; line-height: 1.5; }
+.em-body .tr-btn { font-size: 3.9cqi; margin: 1cqi 0 5cqi; }
+.post-body .em-body p.em-sig { margin: 0; }
+
+/* Video */
+.tr-tv { aspect-ratio: 16 / 9; background: linear-gradient(115deg, #b9a587, #7e6b52 70%, #5f503e); color: #fff; }
+.tv-bug { position: absolute; right: 3.5cqi; top: 3.5cqi; display: flex; align-items: center; gap: 0.45em; font-weight: 700; font-size: 2.3cqi; }
+.tv-bug i { width: 1.5em; height: 1.5em; border-radius: 50%; display: block; background: radial-gradient(circle, var(--green) 0 20%, #fff 21% 38%, var(--blue) 39% 60%, #fff 61% 70%, var(--cyan) 71%); }
+.tv-third { position: absolute; left: 4cqi; bottom: 17cqi; background: var(--navy); border-left: 0.9cqi solid var(--green); padding: 1.4cqi 2.6cqi 1.6cqi; display: flex; flex-direction: column; gap: 0.5cqi; }
+.tv-third b { font-size: 3.5cqi; }
+.tv-third span { font-size: 2.1cqi; color: var(--cyan); }
+.tv-cap { position: absolute; left: 50%; translate: -50% 0; bottom: 5cqi; background: rgba(0, 0, 0, 0.75); padding: 0.4em 0.8em; font-size: 2.7cqi; white-space: nowrap; }
+
+/* Landing page */
+.tr-lp { aspect-ratio: 16 / 9; display: grid; grid-template-rows: 9% 1fr; }
+.lp-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 3.5cqi; border-bottom: 1px solid #e3e8ec; font-size: 1.6cqi; color: var(--sub); }
+.lp-nav .tr-logo { font-size: 1.9cqi; color: var(--navy); }
+.lp-main { display: grid; grid-template-columns: 52% 48%; min-height: 0; }
+.lp-copy { background: var(--mist); padding: 5cqi 4cqi 4cqi 3.5cqi; display: flex; flex-direction: column; gap: 1.5cqi; }
+.lp-kick { font-size: 1.6cqi; font-weight: 700; color: var(--sub); }
+.lp-hl { font-size: 3.9cqi; }
+.lp-src { font-size: 1.4cqi; color: var(--sub); }
+.lp-date { font-size: 1.8cqi; line-height: 1.4; margin-top: 1cqi; }
+.lp-ctas { margin-top: 1.5cqi; display: flex; align-items: center; gap: 2.5cqi; font-size: 1.8cqi; }
+.lp-ctas u { text-underline-offset: 0.25em; font-weight: 700; }
+.lp-photo { min-height: 0; }
+.lp-photo > span { font-size: max(9px, 1.5cqi); left: 3cqi; top: 3cqi; }
+.lp-quote { position: absolute; left: -6cqi; right: 4cqi; bottom: 4cqi; background: #fff; border-left: 0.7cqi solid var(--green); padding: 2cqi 2.4cqi; display: flex; flex-direction: column; gap: 0.8cqi; box-shadow: 0 0.6cqi 2.4cqi rgba(14, 45, 75, 0.18); }
+.lp-quote q { font-size: 2.2cqi; }
+.lp-quote span { font-size: 1.4cqi; color: var(--sub); }
+
+.beats { list-style: none; padding: 0; margin: var(--sp-sm) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-sm); }
+.beats li { border-top: 2px solid var(--type); padding-top: var(--sp-xs); font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
+.beats b { display: block; font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* —— Report: each 4.x opens and closes —— */
+.report-tools { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-md); flex-wrap: wrap; margin-bottom: var(--sp-lg); }
+.post-body .report-tools .hint { margin: 0; }
+.sub-part { scroll-margin-top: var(--sp-lg); border-top: 1px solid var(--rule); }
+.sub-part:last-of-type { border-bottom: 1px solid var(--rule); }
+.sub-part > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-xs) var(--gutter); align-items: center; padding: var(--sp-lg) 0; }
+.sub-part > summary::-webkit-details-marker { display: none; }
+.sub-part > summary:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 4px; }
+.post-body .sub-part > summary h3 { margin: 0; transition: color 0.2s; }
+.sub-part > summary:hover h3 { color: var(--type); }
+.subnum { font-family: 'Instrument Serif', serif; color: var(--type); margin-right: var(--sp-sm); font-variant-numeric: tabular-nums; }
+.post-body .sum-d { grid-column: 1; font-size: var(--fs-sm); color: var(--muted); line-height: var(--lh-ui); margin: 0; }
+.sum-i { grid-column: 2; grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule); border-radius: 50%; position: relative; transition: rotate 0.3s var(--ease), border-color 0.2s; }
+.sum-i::before, .sum-i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.8rem; height: 1px; background: var(--text); translate: -50% -50%; }
+.sum-i::after { rotate: 90deg; }
+.sub-part[open] .sum-i { rotate: 45deg; border-color: var(--type); }
+.sub-body { padding: var(--sp-xs) 0 var(--sp-2xl); }
+.sub-body > *:first-child { margin-top: 0; }
+.sub-body > *:last-child { margin-bottom: 0; }
+.sub-body > ul { margin-bottom: var(--sp-lg); }
+.sub-body p .tok { white-space: nowrap; }
+
+/* —— Tables: fixed columns on the 12-column grid —— */
+.scroll { overflow-x: auto; margin: var(--sp-lg) 0 var(--sp-2xl); }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: var(--fs-sm); line-height: var(--lh-ui); }
+th { font-size: var(--fs-xs); font-weight: 400; color: var(--muted); text-align: left; border-bottom: 1px solid var(--text); padding: var(--sp-xs) var(--gutter) var(--sp-xs) 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--rule); padding: var(--sp-md) var(--gutter) var(--sp-md) 0; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+td:first-child { font-family: 'Instrument Serif', serif; font-size: var(--fs-md); line-height: 1.3; }
+/* 2 columns 3 + 9, 3 columns 3 + 4 + 5, 4 columns 2 + 4 + 4 + 2 */
+th:first-child { width: 25%; }
+table:has(th:nth-child(3)) th:nth-child(2) { width: 33.333%; }
+table:has(th:nth-child(4)) th:first-child, table:has(th:nth-child(4)) th:nth-child(4) { width: 16.667%; }
+
+/* A Copy Entry Sheet row, drawn as a sheet */
+.sheet { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.sheet th, .sheet td { padding: var(--sp-sm) var(--sp-md); border-right: 1px solid var(--rule); }
+.sheet th:last-child, .sheet td:last-child { border-right: 0; }
+.sheet thead th { background: color-mix(in srgb, var(--text) 6%, transparent); border-bottom: 1px solid var(--rule); }
+.sheet td:first-child { font: 400 var(--fs-xs) 'Oxygen', sans-serif; color: var(--muted); }
+.sheet td.new { color: var(--type); }
+.sheet code, .tok { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.85em; overflow-wrap: anywhere; }
+
 blockquote.litany {
-  border-left: 3px solid var(--stripe);
-  padding-left: 1.5rem;
-  margin: 2rem 0;
+  border-left: 2px solid var(--stripe);
+  padding-left: var(--sp-lg);
+  margin: var(--sp-2xl) 0;
   font-family: 'Instrument Serif', serif;
   font-style: italic;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: var(--fs-xl);
   line-height: 1.3;
 }
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-bottom: 1.5rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); margin-bottom: var(--sp-lg); }
+.post-body .two h4 { margin-top: var(--sp-lg); }
 ul.marks { list-style: none; padding: 0; margin: 0; }
-ul.marks li { position: relative; padding-left: 1.3rem; margin: 0.45rem 0; font-size: 0.97rem; line-height: 1.55; }
+ul.marks li { position: relative; padding-left: var(--sp-lg); margin: var(--sp-xs) 0; line-height: 1.6; }
 ul.marks li::before { position: absolute; left: 0; }
 ul.yes li::before { content: '+'; color: var(--type); }
 ul.no li::before { content: '–'; color: var(--muted); }
-.codehead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.75rem 0 0.5rem; font-size: 0.8125rem; }
-pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 8px; padding: 1.1rem 1.2rem; font: 12.5px/1.6 ui-monospace, 'SF Mono', Menlo, monospace; margin: 0 0 1.75rem; }
-.arms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0.5rem 0 1.75rem; }
-.arms div { background: color-mix(in srgb, var(--text) 5%, transparent); border-radius: 8px; padding: 1.1rem 1.2rem; }
-.arms b { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 2rem; line-height: 1; color: var(--type); }
-.post-body .arms p { font-size: 0.92rem; line-height: 1.5; margin: 0.4rem 0 0; }
-.qs { list-style: none; padding: 0; margin: 0; counter-reset: q; }
-.qs li { counter-increment: q; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-.qs li::before { content: counter(q, decimal-leading-zero); font-family: 'Instrument Serif', serif; font-size: 1.25rem; color: var(--type); line-height: 1.3; }
-.qs q { display: block; quotes: none; font-family: 'Instrument Serif', serif; font-size: 1.3rem; line-height: 1.3; margin-bottom: 0.3rem; }
-.qs span { grid-column: 2; font-size: 0.88rem; color: var(--muted); }
-.caveat { font-size: 0.85rem; color: var(--muted); margin-top: 3rem !important; }
+.codehead { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-md); margin: var(--sp-2xl) 0 var(--sp-xs); font-size: var(--fs-xs); }
+pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 8px; padding: var(--sp-md) var(--sp-lg); font: var(--fs-xs)/1.6 ui-monospace, 'SF Mono', Menlo, monospace; margin: 0 0 var(--sp-2xl); }
+.arms { margin: var(--sp-xs) 0 var(--sp-2xl); }
+.arms b { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: var(--fs-2xl); line-height: 1; color: var(--type); }
+.post-body .arms p { font-size: var(--fs-sm); line-height: var(--lh-ui); margin: var(--sp-xs) 0 0; }
 
 /* —— Buttons —— */
 .pill {
-  font: 400 0.8125rem 'Oxygen', sans-serif;
+  font: 400 var(--fs-xs) 'Oxygen', sans-serif;
   color: var(--text);
   background: transparent;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  padding: 0.55rem 1rem;
+  padding: var(--sp-xs) var(--sp-md);
   min-height: 44px;
   min-width: 44px;
   cursor: pointer;
@@ -314,13 +454,13 @@ pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transpare
 /* —— Presenter stepper —— */
 .stepper {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: var(--sp-lg);
+  bottom: var(--sp-lg);
   z-index: 90;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem;
+  gap: var(--sp-xs);
+  padding: var(--sp-2xs);
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
@@ -328,12 +468,12 @@ pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transpare
   backdrop-filter: blur(35px);
 }
 .stepper[hidden] { display: none; }
-.step-count { font-size: 0.8125rem; padding: 0 0.4rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.step-count { font-size: var(--fs-xs); padding: 0 var(--sp-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* —— Sign-off —— */
-.signoff { margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--muted); }
-.signoff .sig { width: 140px; height: auto; margin-bottom: 1rem; }
-.signoff p { margin: 0 0 0.35rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.signoff { margin-top: var(--sp-section); padding-top: var(--sp-xl); border-top: 1px solid var(--rule); font-size: var(--fs-xs); color: var(--muted); }
+.signoff .sig { width: 140px; height: auto; margin-bottom: var(--sp-md); }
+.signoff p { margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-xs); }
 
 /* —— Dark —— */
 :root[data-theme=dark] .nav-logo .mk-dark, :root[data-theme=dark] .signoff .sig-dark { display: none; }
@@ -343,24 +483,33 @@ pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transpare
   :root:not([data-theme=light]) .nav-logo .mk-light, :root:not([data-theme=light]) .signoff .sig-light { display: block; }
 }
 
-/* —— Narrow —— */
-@media (max-width: 768px) {
-  .stepper { bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); right: 0.75rem; }
+/* —— Grid steps, by the width of the content box, not the window —— */
+@container wrap (max-width: 60rem) {
+  .grid.n4 { --n: 2; }
+  .pair.stack { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 680px) {
-  .post-wrap { padding: 3.5rem 1.25rem 4rem; }
-  .pts, .two, .arms { grid-template-columns: minmax(0, 1fr); }
-  .finding { padding: 1.3rem 1.2rem 1rem; }
-  .finding dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
-  .decide { padding: 1.4rem 1.3rem 0.75rem; }
-  table { font-size: 0.85rem; }
+@container wrap (max-width: 50rem) {
+  .deck, .part > p, .part > h3, .part > h2, .post-title, .sub-body > p, .sub-body > h4, .sub-body > ul, .sub-body > blockquote, .two, .sum-d { max-width: none; }
+  .pts, .callouts { --n: 2; }
+  .finding dl { --n: 1; row-gap: var(--sp-lg); }
+}
+@container wrap (max-width: 40rem) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .sheet { border: 0; border-radius: 0; }
+  .sheet th, .sheet td { border-right: 0; }
   .stack thead { display: none; }
-  .stack tr { display: grid; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
-  .stack td { border: 0; padding: 0.2rem 0; min-width: 0; }
-  .stack td::before { content: attr(data-l); display: block; font: 400 0.72rem 'Oxygen', sans-serif; color: var(--muted); }
+  .stack tr { display: grid; padding: var(--sp-sm) 0; border-bottom: 1px solid var(--rule); }
+  .stack td { border: 0; padding: var(--sp-2xs) 0; width: auto; }
+  .stack td::before { content: attr(data-l); display: block; font: 400 var(--fs-xs) 'Oxygen', sans-serif; color: var(--muted); }
 }
-@media (max-width: 460px) {
-  .mocks, .figs.n2 { grid-template-columns: minmax(0, 1fr); }
+@container wrap (max-width: 30rem) {
+  .grid, .grid.n4 { --n: 1; }
+  .callouts.grid { gap: var(--sp-sm); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .stepper { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); right: var(--sp-sm); }
 }
 
 /* —— Motion —— */
@@ -377,7 +526,6 @@ pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transpare
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
-
 </style>
 </head>
 <body id="top">
@@ -390,167 +538,291 @@ pre { overflow-x: auto; background: color-mix(in srgb, var(--text) 6%, transpare
 <a href="#facts"><span class="nav-num">02</span><span class="nav-label">The facts</span><span class="nav-short">facts</span></a>
 <a href="#audit"><span class="nav-num">03</span><span class="nav-label">UX/UI audit</span><span class="nav-short">audit</span></a>
 <a href="#report"><span class="nav-num">04</span><span class="nav-label">Full report</span><span class="nav-short">report</span></a>
-<div class="nav-subs"><a class="nav-sub" href="#market">The market</a><a class="nav-sub" href="#parents">How parents choose</a><a class="nav-sub" href="#format">The format question</a><a class="nav-sub" href="#system">The template system</a><a class="nav-sub" href="#ai">AI workflow</a><a class="nav-sub" href="#tools">Tooling</a><a class="nav-sub" href="#test">The test</a><a class="nav-sub" href="#compliance">Compliance</a><a class="nav-sub" href="#questions">More questions</a></div>
+<div class="nav-subs"><a class="nav-sub" href="#market">The market</a><a class="nav-sub" href="#parents">How parents choose</a><a class="nav-sub" href="#format">Stats over quotes</a><a class="nav-sub" href="#system">The Copy Entry Sheet</a><a class="nav-sub" href="#files">Files and handoff</a><a class="nav-sub" href="#ai">Prompts for copy</a><a class="nav-sub" href="#legal">Legal and compliance</a><a class="nav-sub" href="#test">The test</a></div>
 </div>
 </nav>
 <main id="main" tabindex="-1">
 <article class="post-wrap">
-<h1 class="post-title">Keep the machine. Rebuild what goes in it.</h1>
-<div class="post-meta"><span class="post-type">brief</span><span class="meta-sep" aria-hidden="true">–</span><span>December 10, 2026</span><span class="meta-sep" aria-hidden="true">–</span><span>prepared for Target River</span></div>
-<p class="deck">Target River's champion creative across charter, district and Target Trust, reviewed. Plus the research: the market, how parents choose, and a fast template system that doesn't read as AI slop.</p>
+<h1 class="post-title">Target River enrollment creative: audit and content system</h1>
+<div class="post-meta"><span class="post-type">Creative brief</span><span class="meta-sep" aria-hidden="true">•</span><span>December 10, 2026</span><span class="meta-sep" aria-hidden="true">•</span><span>prepared for Target River</span></div>
+<p class="deck">An audit of Target River's best creative across charter, district and Target Trust, the research behind it, and a content system built on the Copy Entry Sheet.</p>
 <div class="post-body">
 <section class="part" id="summary">
-<p class="part-label"><span class="type">01</span><span class="meta-sep" aria-hidden="true">–</span>executive summary</p>
+<p class="part-label"><span class="type">01</span><span class="meta-sep" aria-hidden="true">•</span>executive summary</p>
 <h2>The engine works. The content is the opportunity.</h2>
-<p class="lede">Campaign stages, display layouts, email sequencing and the Copy Entry Sheets already form most of a template system. The problem is what goes in: the copy stacks the same benefits every school claims, and the one fact that would sell the school sits halfway down the ad. Parents choose on teachers, safety and whether their kid will be happy, and they trust teachers and other parents over any ad. So build the templates to carry proof and real people first. AI makes that fast. It doesn't make it up.</p>
-<div class="pts"><div class="pt"><h4>What I found</h4><p>The best pieces already use real people and sourced proof: Target Trust photography, Ball Charter's landing page, Charleroi's on-camera administrator. The weakest lean on stock photos, benefit lists and urgency public schools can't back up. The audit has eleven fixes, measured.</p></div><div class="pt"><h4>What I recommend</h4><p>Five template families replace the one benefit-list layout: <b>Proof</b>, <b>Voice</b>, <b>Date</b>, <b>Letter</b> and <b>Facts</b>. Intake gains three banks (proof, voice, assets), so every claim and face is sourced and cleared before design starts.</p></div><div class="pt"><h4>How AI fits</h4><p>AI writes variants into fixed, character-limited slots, resizes, and drafts scripts and translations. It never creates or alters students, staff, parents, quotes or campuses. A factual line without a proof-bank ID doesn't ship.</p></div><div class="pt"><h4>Tooling</h4><p>Figma stays the source of truth: one master kit per family, one variable mode per client. Figma Buzz for bulk statics from the intake sheet, Abyssale for HTML5, an After Effects template for CTV, Framer or Webflow for landing pages.</p></div><div class="pt"><h4>What we test</h4><p>Three Meta arms this lottery and kindergarten season: today's champion, a Voice hybrid (one real quote, one sourced fact, one date) and a Proof-only ad. Judged on cost per application, not clicks.</p></div><div class="pt"><h4>Watch-outs</h4><p>Target Trust needs two kits: district-funded information and committee-funded advocacy. Meta treats any ballot-measure ad as political; Google blocks local measure ads in Idaho and Washington. Student photos need paid-ad releases. Landing pages and emails fall under ADA Title II from April 2027.</p></div></div>
-<div class="decide"><h3>To settle today</h3><ol><li>What made these the champions: clicks, landing-page actions or enrollments? Can clients send application counts back?<span class="why">Without downstream counts, there's no test and no learning.</span></li><li>Who pays for each Target Trust piece, the district or a committee, and who signs off on the line between information and advocacy?<span class="why">Decides one kit or two, and who carries the risk.</span></li><li>Do client photo releases cover paid ads? Who checks opt-outs before a flight? Could the videographer run a capture day per client each season?<span class="why">The Voice family depends on it. Testimonials wear out; the pipeline is the real cost.</span></li><li>Two or four clients for the spring test, and which ones?</li><li>What does done look like: kits handed off, or ongoing creative direction and champion reviews?<span class="why">Sets scope, and who maintains the prompts, banks and kits.</span></li></ol></div>
+<p class="lede">The stages, layouts, email sequence and Copy Entry Sheets already make most of a content system. What goes in is the problem: every ad stacks the benefits every school claims, and the one fact that would sell the school sits halfway down. Parents choose on teachers and safety, and they believe specifics. So the templates lead with one sourced stat, pulled from what schools already send. AI makes that fast. It doesn't make it up.</p>
+<div class="pts grid"><div class="pt"><h4>What I found</h4><p>The best work uses the school's own photos and sourced proof: Target Trust's photography, Ball Charter's campus cards, Charleroi's footage. The weakest leans on stock, benefit lists and urgency a public school can't back up.</p></div><div class="pt"><h4>The sheet</h4><p>Same buckets, same tabs. Add a Trust edition, a source on every proof point, an Intake built around what clients send, one token list, character limits and three new columns.</p></div><div class="pt"><h4>Files and handoff</h4><p>One folder per client, numbered in the order the work happens. File names carry the Asset ID, so every file traces back to its approved copy.</p></div><div class="pt"><h4>How AI fits</h4><p>Prompts fill the sheet from Intake only. No sourced fact, no ship. AI never creates or alters a person, a quote or a campus.</p></div><div class="pt"><h4>Legal, built in</h4><p>Trust copy informs, never persuades. Releases on every photo, real quotes only, WCAG 2.1 AA everywhere. Each rule is a QA check.</p></div><div class="pt"><h4>What we test</h4><p>Three Meta arms with the next client: today's champion, a stat-led ad, and the same layout without the stat. Judged on cost per application.</p></div></div>
 </section>
 <section class="part" id="facts">
-<p class="part-label"><span class="type">02</span><span class="meta-sep" aria-hidden="true">–</span>the facts</p>
+<p class="part-label"><span class="type">02</span><span class="meta-sep" aria-hidden="true">•</span>the facts</p>
 <h2>The numbers behind the recommendations</h2>
 <p>Every figure links to its source. Thin or vendor evidence is flagged.</p>
-<h3>The market</h3><div class="callouts"><article class="callout"><p class="big">$15.6K</p><p class="what">Per-pupil spending. It leaves with every student who leaves a district, every year.</p><p class="src"><a href="https://ies.ed.gov/learn/press-release/total-current-expenditures-grew-1-8-percent-public-elementary-and-secondary-schools-fiscal-2022">NCES, FY2022 current spending</a></p></article><article class="callout"><p class="big">1.5M</p><p class="what">Fewer public school students since the 2019 peak. 2M more projected gone by 2030.</p><p class="src"><a href="https://www.npr.org/2026/11/06/nx-s1-5971283/public-school-enrollment-ice-deportation-birthrate">NPR, Nov 2026</a></p></article><article class="callout"><p class="big">45</p><p class="what">States where public enrollment fell in fall 2025.</p><p class="src"><a href="https://www.nea.org/sites/default/files/2026-04/2026_rankings_and_estimates_report-1.pdf">NEA Rankings &amp; Estimates 2026</a></p></article><article class="callout"><p class="big">52%</p><p class="what">Of eligible California four-year-olds are in TK. The other 48% are the state's biggest district audience.</p><p class="src"><a href="https://calbudgetcenter.org/resources/qa-how-california-funds-universal-transitional-kindergarten/">California Budget &amp; Policy Center</a></p></article><article class="callout"><p class="big">+15%</p><p class="what">Charter enrollment growth, 2019-20 to 2024-25. Nearly 4 million students now.</p><p class="src"><a href="https://publiccharters.org/wp-content/uploads/2025/11/NAPCS-2025_Enrollment-Brief-111425v1.pdf">NAPCS 2025</a></p></article><article class="callout"><p class="big">Jan 1</p><p class="what">2027: the federal scholarship tax credit starts in about 30 states, the same window as kindergarten roundup and lotteries.</p><p class="src"><a href="https://www.irs.gov/newsroom/more-than-half-the-us-states-signed-up-to-participate-in-the-federal-scholarship-tax-credit-program-enacted-under-the-one-big-beautiful-bill">IRS</a></p></article></div><h3>How parents choose</h3><div class="callouts"><article class="callout"><p class="big">79%</p><p class="what">Rate teacher and staff quality very important. Safety is next at 71%.</p><p class="src"><a href="https://nces.ed.gov/learn/blog/why-do-parents-choose-schools-their-children">NCES/IES</a></p></article><article class="callout"><p class="big">80%</p><p class="what">Of switchers say the pull was giving their child the best opportunities available.</p><p class="src"><a href="https://www.edchoice.org/wp-content/uploads/2026/04/04-26-Push-Pull.pdf">EdChoice/Morning Consult, 2026</a></p></article><article class="callout"><p class="big">61%</p><p class="what">Of switchers said their child had lost their love of learning. 62% said the child felt unsafe.</p><p class="src"><a href="https://www.edchoice.org/wp-content/uploads/2026/04/04-26-Push-Pull.pdf">EdChoice/Morning Consult, 2026</a></p></article><article class="callout"><p class="big">83%</p><p class="what">Say current parents' opinions signal a school's quality.</p><p class="src"><a href="https://www.edchoice.org/wp-content/uploads/2024/03/Parent-Preferences.pdf">EdChoice, 2024</a></p></article><article class="callout"><p class="big">43%</p><p class="what">Name school communication their most trusted education source. More than double any other.</p><p class="src"><a href="https://www.childtrends.org/publications/parents-trust-school-communications-education-more-AI-social-media-news">Child Trends</a></p></article><article class="callout"><p class="big">43 vs 13</p><p class="what">Percent grading their own community's schools A or B, against the nation's.</p><p class="src"><a href="https://pdkpoll.org/?p=5000">PDK Poll, 2025</a></p></article></div><h3>What the creative research says</h3><div class="callouts"><article class="callout"><p class="big">1.5x</p><p class="what">Slice-of-life scenes with real people are more likely to land in the top fifth on Meta brand metrics.</p><p class="src"><a href="https://ppc.land/meta-and-toluna-study-finds-emojis-lift-reels-purchase-intent-2-5x/">Meta and Toluna</a></p></article><article class="callout"><p class="big">19%</p><p class="what">Lower cost per acquisition for Meta partnership ads, which carry a real person's handle.</p><p class="src"><a href="https://www.emarketer.com/content/meta-expands-partnership-ads-turn-creator-content-performance">eMarketer</a></p></article><article class="callout"><p class="big">6.5 vs 8.6</p><p class="what">Percent hit rate, testimonials against offer-first banners, 2026 Meta benchmarks. Hence a hybrid.</p><p class="src"><a href="https://runneth.com/library/research/creative-benchmarks-2026/trends-are-not-universal">Motion, via Runneth</a></p></article><article class="callout"><p class="big">61%</p><p class="what">Of districts that track it say student-led content beats staff-made.</p><p class="src"><a href="https://edcircuit.com/press_releases/new-k-12-survey-report-from-nspra-and-schoolstatus-highlights-growing-movement-to-elevate-student-voice-in-k-12-school-communications/">NSPRA and SchoolStatus</a></p></article><article class="callout"><p class="big">+30%</p><p class="what">New-student enrollment at Tacoma Community College after a campaign built on real student stories.</p><p class="src"><a href="https://www.casestudies.com/company/jayray/case-study/tacoma-community-college-boosts-new-student-enrollment-30-with-jayray">JayRay case study</a></p></article><article class="callout"><p class="big">0</p><p class="what">Published controlled K-12 tests of testimonial against benefit-list ads. Ours would be the first.</p><p class="src">Research review</p></article></div><h3>AI, platforms and the law</h3><div class="callouts"><article class="callout"><p class="big">25%</p><p class="what">Of viewers were even somewhat sure a fully AI-made ad was AI.</p><p class="src"><a href="https://www.ipsos.com/en-us/ai-ads-are-good-enough-and-thats-problem">Ipsos and Syracuse, 2026</a></p></article><article class="callout"><p class="big">+17%</p><p class="what">Long-term brand effect for human-made ads over AI versions; +14% short-term sales.</p><p class="src"><a href="https://www.ipsos.com/en-us/ai-ads-are-good-enough-and-thats-problem">Ipsos and Syracuse, 2026</a></p></article><article class="callout"><p class="big">WA</p><p class="what">Meta allows no ballot-initiative ads in or targeting Washington. Google bans local measure ads in Idaho, Nevada and New Jersey.</p><p class="src"><a href="https://support.google.com/adspolicy/answer/6014595?hl=en">Meta and Google ad policy</a></p></article><article class="callout"><p class="big">2027</p><p class="what">April 26: ADA Title II web accessibility deadline for public entities serving 50K+. Smaller ones, 2028.</p><p class="src"><a href="https://www.adatitleiii.com/2026/04/doj-extends-ada-title-ii-website-accessibility-deadlines-for-governmental-entities-but-litigation-and-compliance-risks-remain/">DOJ, via Seyfarth</a></p></article><article class="callout"><p class="big">2024</p><p class="what">The FTC rule banning fake testimonials, including AI-generated people, took effect October 21.</p><p class="src"><a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers">FTC</a></p></article><article class="callout"><p class="big">$3</p><p class="what">A month for a Figma Collab seat, which runs Buzz bulk create from a spreadsheet. Buzz is free in beta.</p><p class="src"><a href="https://www.figma.com/pricing/">Figma</a></p></article></div>
-</section>
+<h3>How parents choose</h3><div class="callouts grid"><article class="callout"><p class="big">79%</p><p class="what">Rate teacher and staff quality very important. Safety is next at 71%.</p><p class="src"><a href="https://nces.ed.gov/learn/blog/why-do-parents-choose-schools-their-children">NCES/IES</a></p></article><article class="callout"><p class="big">80%</p><p class="what">Of switchers say the pull was giving their child the best opportunities available.</p><p class="src"><a href="https://www.edchoice.org/wp-content/uploads/2026/04/04-26-Push-Pull.pdf">EdChoice/Morning Consult, 2026</a></p></article><article class="callout"><p class="big">61%</p><p class="what">Of switchers said their child had lost their love of learning. 62% said the child felt unsafe or uncomfortable.</p><p class="src"><a href="https://www.edchoice.org/wp-content/uploads/2026/04/04-26-Push-Pull.pdf">EdChoice/Morning Consult, 2026</a></p></article><article class="callout"><p class="big">83%</p><p class="what">Say current parents' opinions signal a school's quality.</p><p class="src"><a href="https://www.edchoice.org/wp-content/uploads/2024/03/Parent-Preferences.pdf">EdChoice, 2024</a></p></article><article class="callout"><p class="big">43%</p><p class="what">Name school communication their most trusted education source. More than double any other.</p><p class="src"><a href="https://www.childtrends.org/publications/parents-trust-school-communications-education-more-AI-social-media-news">Child Trends</a></p></article><article class="callout"><p class="big">43 vs 13</p><p class="what">Percent grading their own community's schools A or B, against the nation's.</p><p class="src"><a href="https://pdkpoll.org/?p=5000">PDK Poll, 2025</a></p></article></div><h3>What the creative research says</h3><div class="callouts grid n4"><article class="callout"><p class="big">1.5x</p><p class="what">Slice-of-life scenes with real people are more likely to land in the top fifth on Meta brand metrics.</p><p class="src"><a href="https://ppc.land/meta-and-toluna-study-finds-emojis-lift-reels-purchase-intent-2-5x/">Meta and Toluna</a>, Meta-commissioned, European retail ads</p></article><article class="callout"><p class="big">6.5 vs 8.6</p><p class="what">Percent hit rate for testimonials against offer-first banners in 2026 Meta benchmarks.</p><p class="src"><a href="https://runneth.com/library/research/creative-benchmarks-2026/trends-are-not-universal">Motion, via Runneth</a>, vendor benchmark</p></article><article class="callout"><p class="big">61%</p><p class="what">Of districts that track it say student-led content beats staff-made.</p><p class="src"><a href="https://edcircuit.com/press_releases/new-k-12-survey-report-from-nspra-and-schoolstatus-highlights-growing-movement-to-elevate-student-voice-in-k-12-school-communications/">NSPRA and SchoolStatus</a>, communicators' self-report</p></article><article class="callout"><p class="big">+30%</p><p class="what">New-student enrollment at Tacoma Community College after a campaign built on real student stories.</p><p class="src"><a href="https://www.casestudies.com/company/jayray/case-study/tacoma-community-college-boosts-new-student-enrollment-30-with-jayray">JayRay case study</a>, vendor, no control group</p></article></div></section>
 <section class="part" id="audit">
-<p class="part-label"><span class="type">03</span><span class="meta-sep" aria-hidden="true">–</span>ux/ui audit</p>
-<h2>Fourteen things to walk through</h2>
-<p>About 300 static ads, 22 videos, 4 landing pages, the email designs and every copy sample across the three buckets, checked for hierarchy, message load, legibility at size, contrast, CTA, proof, imagery and consistency. Contrast and sizes are measured from the delivered files. No performance data was shared, so this judges craft and evidence, not results.</p>
-<p class="hint">Presenting? <kbd>J</kbd> and <kbd>K</kbd>, or the arrows bottom right, step through findings.</p>
-<h3 class="sub" id="working">What's working</h3>
-<article class="finding" id="k1" data-step>
-<header><span class="code">K1</span><span class="sev sev-keep">keep</span><span class="area">Target Trust</span></header>
-<h3>Real people from real schools</h3>
-<div class="figs n2"><figure class=""><img src="img/tt-bonneville.jpg" alt="Bonneville JSD, Meta awareness" loading="lazy"><figcaption>Bonneville JSD, Meta awareness</figcaption></figure><figure class=""><img src="img/tt-santee.jpg" alt="Santee SD, Meta remarketing" loading="lazy"><figcaption>Santee SD, Meta remarketing</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>Cheer squads, woodshop, folklórico dancers, graduates. The most confident work in the set: real photography, warmer type, fewer bullets.</dd></div><div><dt>Carry forward</dt><dd>Real, consent-cleared photography becomes an intake requirement.</dd></div></dl>
-</article><article class="finding" id="k2" data-step>
-<header><span class="code">K2</span><span class="sev sev-keep">keep</span><span class="area">Charter landing page</span></header>
-<h3>Proof with a source, and a parent's words</h3>
-<div class="figs n1"><figure class=""><img src="img/ball-lp.jpg" alt="Ball Charter Schools landing page, campus cards" loading="lazy"><figcaption>Ball Charter Schools landing page, campus cards</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>"A Rated, Arizona Dept. of Ed., 2026" plus a real parent quote on every campus card. Sourced, specific, and it sounds like pickup-line conversation.</dd></div><div><dt>Carry forward</dt><dd>The seed of the Proof and Voice families. Template it.</dd></div></dl>
-</article><article class="finding" id="k3" data-step>
-<header><span class="code">K3</span><span class="sev sev-keep">keep</span><span class="area">District video</span></header>
-<h3>Someone on camera</h3>
-<div class="figs n1"><figure class=""><img src="img/video-real.jpg" alt="Charleroi, Elk Grove and Middleton spots: real people, real rooms" loading="lazy"><figcaption>Charleroi, Elk Grove and Middleton spots: real people, real rooms</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>Charleroi puts an administrator on camera on the school's history. The real-footage spots (Fontana, Vallejo, Elk Grove, Nampa, Middleton) hold up against the stock ones.</dd></div><div><dt>Carry forward</dt><dd>The standard for every client spot. See F10.</dd></div></dl>
-</article>
-<p>Also keep as-is: the four campaign stages (awareness, new mover, remarketing, lead), the display layout logic, the three-email sequence splitting non-openers from opened-not-clicked, the postcard-paired emails, and the Copy Entry Sheets with tokens, status and QA.</p>
-<h3 class="sub" id="fixes">What to fix</h3>
-<article class="finding" id="f1" data-step>
-<header><span class="code">F1</span><span class="sev sev-high">high</span><span class="area">Direct mail, all buckets</span></header>
-<h3>The best fact is buried</h3>
-<div class="figs n1"><figure class=""><img src="img/lagrande-dm.jpg" alt="La Grande SD postcard back" loading="lazy"><figcaption>La Grande SD postcard back</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>"We've got a 98% state completion rate" sits under "Well-Rounded Education &amp; Support For Your Kids." Measured on the file, the proof line is about half the headline's height (39px against 75px), in light italic. Same pattern: Lakeland's 100% graduation rate, HTH's 93% college-going rate, Odyssey's top-3 reading scores.</dd></div><div><dt>Why it matters</dt><dd>Parents trust graduation rates most (61% say they tell "a lot"). A generic headline is the one thing every competitor can also say.</dd></div><div><dt>The fix</dt><dd><b>Proof family:</b> the sourced fact is the headline. The source line sits under it.</dd></div></dl>
-</article><article class="finding" id="f2" data-step>
-<header><span class="code">F2</span><span class="sev sev-high">high</span><span class="area">Meta, all buckets</span></header>
-<h3>Lists where a reason should be</h3>
-<div class="figs n1"><figure class=""><img src="img/widefield-lead.jpg" alt="Widefield D3, The Haven, Meta lead" loading="lazy"><figcaption>Widefield D3, The Haven, Meta lead</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>Most ads stack three to six benefits: small classes, caring teachers, safe campuses, career pathways. Every school claims these, so they separate no one.</dd></div><div><dt>Why it matters</dt><dd>Parents check claims against tours, rating sites and other parents. A list reads as a brochure; one specific reason reads as a person.</dd></div><div><dt>The fix</dt><dd>One message per ad. Lists move to the landing page, where people go to compare.</dd></div></dl>
-</article><article class="finding" id="f3" data-step>
-<header><span class="code">F3</span><span class="sev sev-high">high</span><span class="area">Display and Meta</span></header>
-<h3>Contrast below accessibility minimums</h3>
-<div class="figs n2"><figure class="actual"><img src="img/hth-300x250.png" alt="HTH 300×250, shown at actual size" loading="lazy"><figcaption>HTH 300×250, shown at actual size</figcaption></figure><figure class=""><img src="img/hth-meta.jpg" alt="HTH Meta awareness" loading="lazy"><figcaption>HTH Meta awareness</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>Yellow headline on periwinkle measures <b>2.25:1</b>. White button text on the same periwinkle measures <b>2.67:1</b>. WCAG asks for 4.5:1 for normal text and 3:1 for large text.</dd></div><div><dt>Why it matters</dt><dd>Low contrast costs reach with older parents and anyone on a phone outdoors. Landing pages and emails fall under ADA Title II from April 2027.</dd></div><div><dt>The fix</dt><dd>Kits ship pre-checked color pairs per client mode. Contrast joins the QA tab.</dd></div></dl>
-</article><article class="finding" id="f4" data-step>
-<header><span class="code">F4</span><span class="sev sev-medium">medium</span><span class="area">Meta</span></header>
-<h3>Calls to action shrink on phones</h3>
-<div class="figs n1"><figure class="phone"><img src="img/widefield-lead.jpg" alt="Same ad at phone-feed width (390px)" loading="lazy"><figcaption>Same ad at phone-feed width (390px)</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>The "Get Enrollment Details" button is 58px tall in the 1080px artwork. In a 390px-wide phone feed it renders about <b>21px tall</b>, with a label around 8px.</dd></div><div><dt>Why it matters</dt><dd>Meta is mostly phones. The CTA has to read at a glance.</dd></div><div><dt>The fix</dt><dd>CTA at least 10% of the ad's height, label at least 40px in 1080 art.</dd></div></dl>
-</article><article class="finding" id="f5" data-step>
-<header><span class="code">F5</span><span class="sev sev-medium">medium</span><span class="area">Meta and display</span></header>
-<h3>Urgency that doesn't hold up</h3>
-<div class="figs n2"><figure class=""><img src="img/elevated-lead.jpg" alt="Elevated Charter, Meta lead" loading="lazy"><figcaption>Elevated Charter, Meta lead</figcaption></figure><figure class=""><img src="img/losal-rmk.jpg" alt="Los Alamitos USD, Meta remarketing" loading="lazy"><figcaption>Los Alamitos USD, Meta remarketing</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>"Limited Spots Left!", "Spots Filling Fast!", "COMPLETE YOUR 2026–27 ENROLLMENT NOW!" Districts must take in-boundary students, so they can't run out of seats. Parents know it.</dd></div><div><dt>Why it matters</dt><dd>Scarcity only works if people believe it. Google's display guidance also asks for sentence case, no all caps.</dd></div><div><dt>The fix</dt><dd><b>Date family:</b> urgency only with a real date or a real seat count. Sentence case everywhere.</dd></div></dl>
-</article><article class="finding" id="f6" data-step>
-<header><span class="code">F6</span><span class="sev sev-medium">medium</span><span class="area">Charter Meta and display</span></header>
-<h3>Stock photos and decoration</h3>
-<div class="figs n1"><figure class=""><img src="img/odyssey-aw.jpg" alt="Odyssey Charter" loading="lazy"><figcaption>Odyssey Charter</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>Cut-out stock kids, sparkles, dot grids, half circles, swooshes. Next to Trust's real photography, it reads as a template.</dd></div><div><dt>Why it matters</dt><dd>In ad research, real faces raise credibility; decoration doesn't. And nobody local recognizes stock.</dd></div><div><dt>The fix</dt><dd>Real photos only, cleared through the asset bank. No decorative layer in the kits.</dd></div></dl>
-</article><article class="finding" id="f7" data-step>
-<header><span class="code">F7</span><span class="sev sev-medium">medium</span><span class="area">Meta</span></header>
-<h3>Competing hierarchy</h3>
-<div class="figs n1"><figure class=""><img src="img/hth-meta.jpg" alt="HTH Meta awareness" loading="lazy"><figcaption>HTH Meta awareness</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>The logo panel takes the top third. Then two headlines in two colors ("We're all about future-ready learning!" and "Enrollment open for 2026–27"), then a third message on the button.</dd></div><div><dt>Why it matters</dt><dd>Three messages in one square. None lands in the second a thumb gives it.</dd></div><div><dt>The fix</dt><dd>One headline color, logo smaller than the headline, one message per ad.</dd></div></dl>
-</article><article class="finding" id="f8" data-step>
-<header><span class="code">F8</span><span class="sev sev-medium">medium</span><span class="area">Google display</span></header>
-<h3>Small banners carry too much</h3>
-<div class="figs n2"><figure class="actual"><img src="img/mckenna-320x100.png" alt="McKenna Online 320×100, actual size" loading="lazy"><figcaption>McKenna Online 320×100, actual size</figcaption></figure><figure class="actual"><img src="img/ball-320x100.png" alt="Ball Charter 320×100, actual size" loading="lazy"><figcaption>Ball Charter 320×100, actual size</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>320×100 banners run two or three lines of copy with lines 11 to 15px tall, plus a logo or seal.</dd></div><div><dt>Why it matters</dt><dd>Google's guidance: one simple image, little or no overlaid text. At this size, every extra word costs legibility.</dd></div><div><dt>The fix</dt><dd>Dedicated layouts for 320×100, 728×90 and 970×90: one line, six words or fewer, logo, CTA.</dd></div></dl>
-</article><article class="finding" id="f9" data-step>
-<header><span class="code">F9</span><span class="sev sev-medium">medium</span><span class="area">Email</span></header>
-<h3>Every email opens the same way</h3>
-<div class="figs n1"><figure class=""><img src="img/email-mailbox.jpg" alt="HTH, McKenna, Los Alamitos and Meeteetse emails" loading="lazy"><figcaption>HTH, McKenna, Los Alamitos and Meeteetse emails</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>One 3D mailbox illustration opens the emails for at least seven clients. The designs look like full-image renders, with key dates inside the picture.</dd></div><div><dt>Why it matters</dt><dd>Shipped as images, dates and buttons vanish with images off, screen readers get nothing, and deliverability suffers. HubSpot's tests found the simpler email won every time.</dd></div><div><dt>The fix</dt><dd><b>Letter family:</b> a short, live-text note from a principal or teacher. Confirm how they ship today.</dd></div></dl>
-</article><article class="finding" id="f10" data-step>
-<header><span class="code">F10</span><span class="sev sev-medium">medium</span><span class="area">CTV and pre-roll</span></header>
-<h3>Video defaults to stock</h3>
-<div class="figs n1"><figure class=""><img src="img/video-stock.jpg" alt="Stock frames from the Elevated spots and the 2024 champion template" loading="lazy"><figcaption>Stock frames from the Elevated spots and the 2024 champion template</figcaption></figure></div>
-<dl><div><dt>What I see</dt><dd>Elevated's spots and the 2024 champion template use stock footage throughout. Only one of 22 spots has someone speaking on camera, and none has a parent or student.</dd></div><div><dt>Why it matters</dt><dd>Parents trust teachers and other parents most. Stock can't say anything about this school.</dd></div><div><dt>The fix</dt><dd>Every client spot gets at least one real person speaking, with captions on everything.</dd></div></dl>
-</article><article class="finding" id="f11" data-step>
-<header><span class="code">F11</span><span class="sev sev-low">low</span><span class="area">Print and email</span></header>
-<h3>Five ways to write a name</h3>
+<p class="part-label"><span class="type">03</span><span class="meta-sep" aria-hidden="true">•</span>ux/ui audit</p>
+<h2>One ad per channel, rebuilt</h2>
+<p>About 300 static ads, 22 videos, 4 landing pages, the emails and every copy sample, checked for hierarchy, legibility, contrast, CTA, proof and imagery. Below, one champion per channel as it runs now, then rebuilt. Measurements come from the delivered files. No performance data was shared, so this judges craft, not results.</p>
+<p class="hint">Presenting? <kbd>J</kbd> and <kbd>K</kbd>, or the arrows bottom right, step through the six.</p>
 
-<dl><div><dt>What I see</dt><dd>Name tokens appear as {{FIRST_NAME}}, [Parent Name], (NAME), {Name} and [Community Member] across sheets and designs.</dd></div><div><dt>Why it matters</dt><dd>Variable-data print and email merges break quietly when tokens don't match.</dd></div><div><dt>The fix</dt><dd>One standard: the Copy Entry Sheet's {{UPPER_SNAKE}} format, everywhere.</dd></div></dl>
-</article>
-<h3 class="sub" id="fixed">What it looks like fixed</h3>
-<p>Same district, same slot. Four generic claims and fake urgency become one real voice, one checkable fact and one date.</p>
-<div class="mocks">
-<figure><figcaption>Now</figcaption>
-<div class="ad now" role="img" aria-label="Mock of the current format: navy square, yellow headline, four checkmark bullets, orange Enroll Now button">
-<span class="spark s1">✦</span><span class="spark s2">✦</span>
-<div class="logo"><i></i>Eastridge School District</div>
-<div class="hl">Spots Are Filling Fast! Enroll Today!</div>
-<ul><li>✅ Small Class Sizes</li><li>✅ Caring Teachers</li><li>✅ Safe Campuses</li><li>✅ Career Pathways</li></ul>
-<div class="btn">ENROLL NOW!</div></div></figure>
-<figure><figcaption>Voice family</figcaption>
-<div class="ad voice" role="img" aria-label="Mock of the Voice format: parent photo, a one-line quote, a fact line with the bus and registration date, and a Start registration button">
-<div class="photo"><span>real parent, paid-ad release on file</span></div>
-<div class="body"><q>She used to dread Mondays. Now she asks to go early.</q>
-<div class="who">Maria, kindergarten parent at Eastridge Elementary</div>
-<div class="fact">Free bus from Pine Hollow. Kindergarten registration opens Feb 2.</div>
-<div class="btn">Start registration</div></div></div></figure>
+<article class="finding" id="c1" data-step>
+<header><span class="code">01</span><span class="sev chan">Meta</span><span class="area">District lead ad</span></header>
+<h3>A list where a reason should be</h3>
+<div class="pair">
+<figure><figcaption>Now: Widefield D3, The Haven</figcaption><img src="img/widefield-lead.jpg" alt="Widefield D3, The Haven, Meta lead ad with a stacked benefit list" loading="lazy"></figure>
+<figure><figcaption class="fixed-cap">Fixed: leads with a stat, 1080×1080</figcaption>
+<div class="trw"><div class="tr tr-voice" role="img" aria-label="Rebuilt Meta ad in Target River's brand: a classroom photo the school sent, one class-size stat with its source, the registration date and a green Start registration button">
+<div class="tr-photo"><span>a photo the school sent</span></div>
+<div class="tr-wave"></div>
+<div class="v-body">
+<div class="tr-logo"><i></i>Eastridge School District</div>
+<div class="hd v-stat">18 kids per kindergarten class, with two adults in every room.</div>
+<div class="v-who">Eastridge staffing report, fall 2026</div>
+<div class="v-foot"><div class="v-fact">Kindergarten registration opens Feb 2.</div><div class="tr-btn">Start registration</div></div>
+</div></div></div></figure>
 </div>
-<p class="note">Illustrative. Eastridge, Maria and the quote are invented; real Voice ads use verbatim voice-bank quotes.</p>
+<dl class="grid"><div><dt>What I see</dt><dd>A question headline over three benefits every school claims: online options, college prep, a small-town feel. Most ads stack three to six. The button renders about <b>21px tall</b> in a phone feed, with an 8px label.</dd></div><div><dt>Why it matters</dt><dd>Parents rank teachers first and check every claim. A list reads as a brochure. One sourced number reads as a reason.</dd></div><div><dt>The fix</dt><dd><b>Leads with a stat:</b> one sourced number as the headline, the school's own photo, one date and a CTA at least 10% of the ad's height. The list moves to the landing page.</dd></div></dl>
+</article>
+
+<article class="finding" id="c2" data-step>
+<header><span class="code">02</span><span class="sev chan">Google display</span><span class="area">Charter awareness</span></header>
+<h3>Contrast below minimums, and too much at small sizes</h3>
+<div class="pair">
+<figure class="actual"><figcaption>Now: HTH 300×250, actual size</figcaption><img src="img/hth-300x250.png" alt="HTH 300×250 display ad, yellow headline on periwinkle" loading="lazy"></figure>
+<figure><figcaption class="fixed-cap">Fixed: leads with proof, 300×250 and 320×100</figcaption>
+<div class="trw w300"><div class="tr tr-d300" role="img" aria-label="Rebuilt 300 by 250 display ad: navy ground, 98% in green, one line of proof, its source and a green button">
+<div class="tr-wave"></div>
+<div class="tr-logo"><i></i>Eastridge School District</div>
+<div class="d-num hd">98%</div>
+<div class="d-line hd">of Eastridge seniors graduate on time.</div>
+<div class="d-src">State report card, class of 2026</div>
+<div class="tr-btn">See our schools</div>
+</div></div>
+<div class="trw w320"><div class="tr tr-d320" role="img" aria-label="Rebuilt 320 by 100 banner: logo mark, one six-word line and a Visit button">
+<div class="tr-logo"><i></i></div>
+<div class="hd"><span>98%</span> of seniors graduate on time.</div>
+<div class="tr-btn">Visit</div>
+</div></div>
+</figure>
+</div>
+<dl class="grid"><div><dt>What I see</dt><dd>Yellow on periwinkle measures <b>2.25:1</b>. The button text, <b>2.67:1</b>. WCAG asks for 4.5:1. The 320×100s run two or three lines at 11 to 15px, plus a logo.</dd></div><div><dt>Why it matters</dt><dd>Low contrast loses older parents and anyone on a phone outside. At this size, every extra word costs legibility.</dd></div><div><dt>The fix</dt><dd><b>Leads with proof:</b> the fact as headline, its source under it, one CTA. Templates ship with checked color pairs: white on navy is <b>14:1</b>, navy on green <b>6.2:1</b>. The 320×100, 728×90 and 970×90 get their own layouts, six words or fewer.</dd></div></dl>
+</article>
+
+<article class="finding" id="c3" data-step>
+<header><span class="code">03</span><span class="sev chan">Direct mail</span><span class="area">District postcard back</span></header>
+<h3>The best fact is buried</h3>
+<div class="pair stack">
+<figure><figcaption>Now: La Grande SD postcard back</figcaption><img src="img/lagrande-dm.jpg" alt="La Grande SD postcard back with the completion rate under a generic headline" loading="lazy"></figure>
+<figure><figcaption class="fixed-cap">Fixed: leads with proof, 6×11 postcard back</figcaption>
+<div class="trw"><div class="tr tr-pc" role="img" aria-label="Rebuilt postcard back: 98% graduation fact as the headline with its source, registration and tour dates, a short URL and QR code, and a mailing panel with merge tokens">
+<div class="pc-left">
+<div class="tr-logo"><i></i>Eastridge School District</div>
+<div class="pc-num hd">98%</div>
+<div class="pc-line hd">of our seniors graduate on time.</div>
+<div class="pc-src">Source: state report card, class of 2026</div>
+<div class="tr-wave"></div>
+<div class="pc-dates"><b>Kindergarten registration opens Feb 2.</b><br>Tour Eastridge Elementary Thursday, Jan 22, 5:30 pm.</div>
+<div class="pc-cta"><span class="qr"></span><span><b>eastridgesd.org/k</b><br>or scan to start registration</span></div>
+</div>
+<div class="pc-right">
+<div class="pc-ind">PRSRT STD<br>US POSTAGE PAID<br>EASTRIDGE SD</div>
+<div class="pc-addr">{{FIRST_NAME}} {{LAST_NAME}}<br>{{ADDRESS_1}}<br>{{CITY}}, {{STATE}} {{ZIP}}</div>
+</div>
+</div></div></figure>
+</div>
+<dl class="grid"><div><dt>What I see</dt><dd>"We've got a 98% state completion rate" sits under "Well-Rounded Education &amp; Support For Your Kids," at half the headline's height, in light italic. Lakeland, HTH and Odyssey bury theirs the same way. Name tokens appear five ways: {{FIRST_NAME}}, [Parent Name], (NAME), {Name}, [Community Member].</dd></div><div><dt>Why it matters</dt><dd>Graduation rates are the signal parents trust most. Any competitor can say the headline. Mismatched tokens break merges quietly.</dd></div><div><dt>The fix</dt><dd><b>Leads with proof:</b> the fact, its source, the real dates, one short URL and a QR code. One token format, {{UPPER_SNAKE}}, listed once in the sheet.</dd></div></dl>
+</article>
+
+<article class="finding" id="c4" data-step>
+<header><span class="code">04</span><span class="sev chan">Email</span><span class="area">All buckets, enrollment sequence</span></header>
+<h3>Every email opens the same way</h3>
+<div class="pair stack">
+<figure><figcaption>Now: HTH, McKenna, Los Alamitos and Meeteetse emails</figcaption><img src="img/email-mailbox.jpg" alt="Four client emails that open with the same 3D mailbox illustration" loading="lazy"></figure>
+<figure><figcaption class="fixed-cap">Fixed: a letter from the principal, live HTML text</figcaption>
+<div class="trw w380"><div class="tr tr-em" role="img" aria-label="Rebuilt email: a short live-text letter from the principal with the registration date, bus detail, one green button and her name">
+<div class="em-chrome"><b>Dr. Ana Ruiz, Eastridge Elementary</b><br>I'd like to walk you through our school</div>
+<div class="tr-wave"></div>
+<div class="em-body">
+<div class="tr-logo"><i></i>Eastridge School District</div>
+<p>Dear {{FIRST_NAME}},</p>
+<p>Every spring I walk new kindergarten families through the building myself: the classrooms, the library, the bus loop. I'd love to show you.</p>
+<p><b>Registration opens Monday, Feb 2</b> and takes about 15 minutes online. Our free bus from Pine Hollow stops at Elm and 4th.</p>
+<div class="tr-btn">Book a walk-through</div>
+<p class="em-sig"><b>Ana Ruiz</b><br>Principal, Eastridge Elementary</p>
+</div></div></div></figure>
+</div>
+<dl class="grid"><div><dt>What I see</dt><dd>One 3D mailbox opens the emails for at least seven clients. They look like full-image renders, with the dates inside the picture.</dd></div><div><dt>Why it matters</dt><dd>With images off, the dates and buttons vanish. Screen readers get nothing, and deliverability drops.</dd></div><div><dt>The fix</dt><dd><b>Leads with a letter:</b> a short live-text note signed by a principal or teacher, dates in the text, one button.</dd></div></dl>
+</article>
+
+<article class="finding" id="c5" data-step>
+<header><span class="code">05</span><span class="sev chan">CTV and pre-roll</span><span class="area">Charter and district, 30s</span></header>
+<h3>Stock where a person should be</h3>
+<div class="pair stack">
+<figure><figcaption>Now: Elevated spots and the 2024 champion template</figcaption><img src="img/video-stock.jpg" alt="Stock footage frames from the Elevated spots and the 2024 champion template" loading="lazy"></figure>
+<figure><figcaption class="fixed-cap">Fixed: the school's own footage, the stat on screen, captioned</figcaption>
+<div class="trw"><div class="tr tr-tv" role="img" aria-label="Rebuilt video frame: school footage, a navy lower third with a class-size stat and its source, and an open caption">
+<span class="tv-tag">the school's own footage</span>
+<span class="tv-bug"><i></i>Eastridge</span>
+<div class="tv-third"><b class="hd">18 kids per kindergarten class</b><span>Eastridge staffing report, fall 2026</span></div>
+<div class="tv-cap">Two adults in every kindergarten room.</div>
+</div></div>
+<ol class="beats"><li><b>0–3s</b>The school, by name</li><li><b>3–18s</b>Its own footage, one real detail</li><li><b>18–25s</b>The stat and the date</li><li><b>25–30s</b>End card and URL</li></ol>
+</figure>
+</div>
+<dl class="grid"><div><dt>What I see</dt><dd>Elevated's spots and the 2024 champion template are stock throughout. One of 22 spots has someone on camera. None has a parent or student. The real-footage spots for Fontana, Vallejo, Elk Grove, Nampa and Middleton hold up far better.</dd></div><div><dt>Why it matters</dt><dd>Stock can't say anything about this school.</dd></div><div><dt>The fix</dt><dd>Same 30 seconds, built from the school's own footage: the school, one sourced stat on screen, the date, the end card. Captions on everything.</dd></div></dl>
+</article>
+
+<article class="finding" id="c6" data-step>
+<header><span class="code">06</span><span class="sev chan">Landing page</span><span class="area">District enrollment</span></header>
+<h3>Scarcity a district can't back up</h3>
+<div class="pair stack">
+<figure><figcaption>Now: Charleroi Area SD landing page, hero</figcaption><img src="img/charleroi-lp.jpg" alt="Charleroi Area SD landing page hero: Now Enrolling, a benefit line and Limited seats available. Apply today!" loading="lazy"></figure>
+<figure><figcaption class="fixed-cap">Fixed: proof headline, plus a quote the school already had</figcaption>
+<div class="trw"><div class="tr tr-lp" role="img" aria-label="Rebuilt landing page hero: the graduation fact as the headline, the source, registration date and bus, a green Start registration button, a Book a tour link and Maria's quote over a family photo">
+<div class="lp-nav"><div class="tr-logo"><i></i>Eastridge School District</div><span>Questions? (555) 014-2200</span></div>
+<div class="lp-main">
+<div class="lp-copy">
+<div class="lp-kick">Kindergarten, 2027–28</div>
+<div class="lp-hl hd">98% of Eastridge seniors graduate on time. It starts in kindergarten.</div>
+<div class="lp-src">State report card, class of 2026</div>
+<div class="lp-date"><b>Registration opens Feb 2.</b> Free bus from Pine Hollow.</div>
+<div class="lp-ctas"><span class="tr-btn">Start registration</span><u>Book a tour</u></div>
+</div>
+<div class="lp-photo tr-photo"><span>real families, real school</span>
+<div class="lp-quote"><q class="hd">She used to dread Mondays. Now she asks to go early.</q><span>Maria, kindergarten parent</span></div></div>
+</div>
+</div></div></figure>
+</div>
+<dl class="grid"><div><dt>What I see</dt><dd>"Limited seats available. Apply today!" Districts must take in-boundary students, so parents know seats can't run out. The best material, real Charleroi students and staff, sits under a benefit grid.</dd></div><div><dt>Why it matters</dt><dd>Scarcity only works if people believe it. Ball Charter's campus cards show the way: "A Rated, Arizona Dept. of Ed., 2026" and a real parent quote.</dd></div><div><dt>The fix</dt><dd>A sourced headline, the real date, one CTA, and a parent quote only if the school already has one. Urgency only with a real date or seat count. The benefit grid moves down.</dd></div></dl>
+</article>
+
+<p>Keep as-is: Target Trust's photography, the four campaign stages, the display layout logic, the three-email sequence and the postcard-paired emails.</p>
+<p class="note">Illustrative. Eastridge, its people, quotes and figures are invented. The rebuilds use Target River's own brand, the template default before a client's is applied.</p>
 </section>
 <section class="part" id="report">
-<p class="part-label"><span class="type">04</span><span class="meta-sep" aria-hidden="true">–</span>full report</p>
+<p class="part-label"><span class="type">04</span><span class="meta-sep" aria-hidden="true">•</span>full report</p>
 <h2>The full read</h2>
-<div class="sub-part" id="market"><h3><span class="subnum">4.1</span>The market makes specific proof pay</h3><p>US public school enrollment peaked in 2019 and has since fallen about 1.5 million students. Federal researchers project at least 2 million more lost by 2030. Funding follows students: national current spending averaged <b>$15,591 per pupil</b> in FY2022, so losing 100 students costs a district about $1.5 million a year while its buildings and bus routes stay the same size. One kindergartner can mean up to 13 years of that funding. Hence the focus on TK and kindergarten.</p><p>Districts no longer hold a captive market. Charters added more than 500,000 students from 2019-20 to 2024-25. Private choice programs serve about 1.5 million students in 30 states, and the federal scholarship tax credit starts January 1, 2027, right on top of kindergarten roundup and lottery season. California's universal TK grew 20.1%, yet only 52% of eligible families enroll.</p><p>Two things follow. When every option advertises, "small classes, caring teachers, safe campus" is the price of entry, not a reason to choose. And each bucket has a different job: charters sell against a deadline and have to clear the private-school assumption; districts sell a default families can now leave, so they need reasons to stay as well as reasons to come. The Copy Entry Sheets already encode that split. The templates should lock it in.</p></div><div class="sub-part" id="parents"><h3><span class="subnum">4.2</span>Parents choose on people and safety</h3><p>Among parents who considered more than one school, <b>79%</b> rated teacher and staff quality very important and <b>71%</b> safety, well ahead of curriculum (59%) and location. Parents who switched left because the child felt unsafe (62%), lost their love of learning (61%) or dreaded school every day (60%). The top pull: "I had provided my child with the best opportunities available" (80%).</p><p>Parents check ads against other sources: in-person visits and rating sites (53% each), friends and neighbors (46%), other parents at the school (41%). Graduation rates are the most trusted quality signal, and 83% say current parents' opinions matter. School communication is the most trusted source; principals and teachers, the most trusted messengers. The ads that hold up sound like what a parent hears at pickup, about this school.</p><div class="scroll"><table class="stack"><thead><tr><th>Bucket</th><th>What matters to parents</th><th>What the creative does now</th><th>Read</th></tr></thead><tbody><tr><td data-l="Bucket">Charter</td><td data-l="What matters to parents">Safety, academic reputation, "tuition-free public," real deadlines, current-parent opinions</td><td data-l="What the creative does now">Heavy stock, benefit stacks, unsourced superlatives. Ball Charter's sourced, quoted campus cards are the exception.</td><td data-l="Read">Weakest visuals, strongest rules</td></tr><tr><td data-l="Bucket">District</td><td data-l="What matters to parents">Teachers, the neighborhood, belonging, TK/K dates, transportation</td><td data-l="What the creative does now">Good real-school video and a sharp new-mover angle, but scarcity language and buried proof</td><td data-l="Read">Good bones, wrong lead</td></tr><tr><td data-l="Bucket">Target Trust</td><td data-l="What matters to parents">Named local people, local facts, a non-political tone</td><td data-l="What the creative does now">The most mature visuals. Some copy blurs information and advocacy.</td><td data-l="Read">Best creative, most legal care needed</td></tr></tbody></table></div></div><div class="sub-part" id="format"><h3><span class="subnum">4.3</span>Testimonials, as a hybrid</h3><p>The case for a simpler, voice-led format is strong in direction. Meta's research found slice-of-life scenes with real people 1.5x more likely to top brand metrics, and the person's authenticity mattered more than just showing a face. Partnership ads report 19% lower cost per acquisition. And 61% of districts that track it say student-led content beats staff-made.</p><p>The case against a pure testimonial format deserves equal weight. In 2026 Meta benchmarks, testimonials hit 6.5% against 8.6% for offer-first banners, and the same Meta study found "product plus context" 5.3x more likely to win on direct response. TikTok's review of 231 brand-lift studies found engagement doesn't predict recall: a format can win clicks and still lose enrollments. Most pro-UGC numbers come from platforms with a stake in them, and no one has published a controlled K-12 test.</p><blockquote class="litany">One real voice. One sourced fact. One dated action.</blockquote><p>Match the speaker to the stage. Teachers for awareness: the top decision factor and the most trusted messenger. Current parents for remarketing's "still deciding?" Charter parents on safety and outcomes; district parents on friends, belonging and traditions. Trust: named locals, local facts. A ten-minute interview at pickup or an open house, on three prompts (what worried you before, what changed, what would you tell a parent deciding), yields five to ten quote cards per person. Every voice needs a signed paid-ad release. Quotes stay verbatim.</p></div><div class="sub-part" id="system"><h3><span class="subnum">4.4</span>Five families, three banks, one intake</h3><p>Keep the bucket-by-stage-by-channel grid. Swap the single benefit-list layout for five content families, each built once per size and themed per client with Figma variable modes.</p><div class="scroll"><table class="stack"><thead><tr><th>Family</th><th>Carries</th><th>Stages</th><th>Replaces</th></tr></thead><tbody><tr><td data-l="Family">Proof</td><td data-l="Carries">One sourced proof point as the headline, a source line, one CTA. No list.</td><td data-l="Stages">Awareness, new mover</td><td data-l="Replaces">The benefit stack</td></tr><tr><td data-l="Family">Voice</td><td data-l="Carries">One verbatim quote with first name and role, their photo, one logistics fact, a dated CTA</td><td data-l="Stages">Remarketing, awareness</td><td data-l="Replaces">Stock kids plus bullets</td></tr><tr><td data-l="Family">Date</td><td data-l="Carries">The real deadline, lottery or open house, plus one proof point. The only place urgency is allowed, and only when true.</td><td data-l="Stages">Lead, new mover</td><td data-l="Replaces">"Spots Filling Fast!"</td></tr><tr><td data-l="Family">Letter</td><td data-l="Carries">A principal or teacher letter as a Meta static, live-text email or postcard back, signed by a real person</td><td data-l="Stages">Lead email, new mover mail</td><td data-l="Replaces">Image-render emails</td></tr><tr><td data-l="Family">Facts</td><td data-l="Carries">Trust information only: what a measure funds, cost per $100K of assessed value, election date, "asking voters to consider"</td><td data-l="Stages">Trust</td><td data-l="Replaces">Mixed information and advocacy pieces</td></tr></tbody></table></div><p>Locked rules ride on every family. <b>Charter:</b> "tuition-free public school" and the lottery date required, no boundary language. <b>District:</b> no lottery or tuition-free language; lean on distance, buses and TK/K dates. <b>Trust information:</b> no "vote," "yes," "support," "need you," exclamation points or urgency. <b>Trust committee:</b> a separate kit with its own "Paid for by," built only on the committee's instruction.</p><p>Across the board: sentence case, one headline color, logo smaller than the headline, a thumb-sized CTA, no decorative layer, two emoji max and never as bullets, real cleared photos only, dedicated layouts for 728×90, 970×90 and 320×100. CTV keeps the 30-second structure but gives one cut to a real person on camera: name and face, one story with one real detail, proof point and date, end card, captions throughout.</p><h4>Intake: no proof, no people, no design</h4><div class="scroll"><table class="stack"><thead><tr><th>Bank</th><th>Holds</th><th>Gate</th></tr></thead><tbody><tr><td data-l="Bank">Proof (P-IDs)</td><td data-l="Holds">Claim as written, verbatim source text, URL or document, year, who verified it, re-verify date, allowed channels</td><td data-l="Gate">No P-ID, no claim. A superlative needs a named source and year or it's cut.</td></tr><tr><td data-l="Bank">Voice (V-IDs)</td><td data-l="Holds">First name and role, verbatim quote, date captured, release ID and scope, the speaker's approval of any trim, any material connection</td><td data-l="Gate">No signed paid-ad release, no use. No edits that change meaning.</td></tr><tr><td data-l="Bank">Asset (A-IDs)</td><td data-l="Holds">Photo or clip, who's in it, release IDs, opt-out check date, allowed uses, AI edits applied</td><td data-l="Gate">Opt-outs re-checked every flight. Any face edit is a rejection.</td></tr></tbody></table></div><p>These become tabs on the existing Copy Entry Sheet, which already has tokens, Draft/In Review/Approved status and a QA tab. Intake also captures the two or three nearest competing schools and what this one does that they don't, the words local families use, real dates, bus routes, home languages, and for Trust: who's paying, which state, counsel's sign-off.</p></div><div class="sub-part" id="ai"><h3><span class="subnum">4.5</span>AI writes forty. A person ships four.</h3><p>The risk isn't parents spotting AI: only 25% could tell in Ipsos's test. It's generic copy. Human-made ads still beat their AI versions by 14% on short-term sales and 17% on long-term brand effect, and AI chose storytelling 30% of the time against 49% for people. In September 2026, Stanford pulled campus banners after an AI edit replaced a student's face. It made national news.</p><div class="two"><div><h4>Yes</h4><ul class="marks yes"><li>Copy variants into fixed, character-limited slots</li><li>Resizes and layout</li><li>Script and storyboard drafts</li><li>Spanish first drafts, with a native-speaker reviewer</li><li>Alt text and captions, checked</li><li>Background extension on real photos</li></ul></div><div><h4>Never</h4><ul class="marks no"><li>Synthetic or altered students, staff or parents</li><li>AI-written testimonials or "representative" quotes</li><li>Changed campus facts, signs or buildings</li><li>Cloned voices of real people without written consent</li><li>Any photorealistic AI in Trust work</li><li>AI voiceover on Trust or Spanish spots</li></ul></div></div><p>One Claude Project per client holds the voice notes, the proof and voice banks, three to five approved champions per channel, and two or three rejected drafts with why. Every factual line cites a P-ID; every quote, a V-ID. Code checks run before any model judgment: character counts, the banned list, em dash and exclamation counts, whether the IDs exist, reading level. A judge prompt ranks for "would this fit another school?" and checks truth against the cited source. It never approves. A person picks three to five of the twenty to forty and edits them. The system prompt is versioned like code.</p><div class="codehead"><span class="meta">Prompt skeleton</span><button type="button" class="pill" data-copy="code1">Copy</button></div><pre id="code1">&lt;role&gt;Copywriter for {{SCHOOL_NAME}}, {{CITY}}. Write like a neighbor who works there, not a brochure.&lt;/role&gt;
+<div class="report-tools"><p class="hint">Open one part, or all of them.</p><button type="button" class="pill" id="toggle-all" aria-pressed="false">Open all</button></div>
+<details class="sub-part" id="market"><summary><h3><span class="subnum">4.1</span>Specific proof pays</h3><p class="sum-d">Enrollment is falling and every option advertises. Generic benefits stop working.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>US public school enrollment peaked in 2019 and has lost about 1.5 million students since, with 2 million more projected by 2030. Funding follows students: at <b>$15,591 per pupil</b> (FY2022), losing 100 students costs a district about $1.5 million a year, while its buildings and bus routes stay the same size. One kindergartner can mean 13 years of funding. Hence the focus on TK and kindergarten.</p><p>Districts no longer hold a captive market. Charters added 500,000 students from 2019-20 to 2024-25. Private choice programs serve about 1.5 million students in 30 states, and the federal scholarship tax credit starts January 1, 2027, right on top of registration season.</p><p>When every option advertises, "small classes, caring teachers" is the price of entry, not a reason. Charters sell against a deadline and the private-school assumption. Districts sell a default families can now leave, so they need reasons to stay. The sheets already split the buckets. The templates should lock it in.</p>
+</div></details>
+<details class="sub-part" id="parents"><summary><h3><span class="subnum">4.2</span>Parents choose on people and safety</h3><p class="sum-d">Teachers and safety lead. Parents check every claim.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>The numbers in 02 point one way: teachers and safety first, curriculum (59%) and location after. Parents check ads against visits and rating sites (53% each), friends and neighbors (46%) and current parents (41%). Principals and teachers are the most trusted messengers. The ads that hold up sound like what a parent hears at pickup.</p><div class="scroll"><table class="stack"><thead><tr><th>Bucket</th><th>What matters to parents</th><th>What the creative does now</th><th>Read</th></tr></thead><tbody><tr><td data-l="Bucket">Charter</td><td data-l="What matters to parents">Safety, academic reputation, "tuition-free public," real deadlines, current-parent opinions</td><td data-l="What the creative does now">Heavy stock, benefit stacks, unsourced superlatives. Ball Charter's sourced, quoted campus cards are the exception.</td><td data-l="Read">Weakest visuals, strongest rules</td></tr><tr><td data-l="Bucket">District</td><td data-l="What matters to parents">Teachers, the neighborhood, belonging, TK/K dates, transportation</td><td data-l="What the creative does now">Good real-school video and a sharp new-mover angle, but scarcity language and buried proof</td><td data-l="Read">Good bones, wrong lead</td></tr><tr><td data-l="Bucket">Target Trust</td><td data-l="What matters to parents">Named local people, local facts, a non-political tone</td><td data-l="What the creative does now">The most mature visuals. Some copy slips from informing into persuading.</td><td data-l="Read">Best creative, tone to watch</td></tr></tbody></table></div>
+</div></details>
+<details class="sub-part" id="format"><summary><h3><span class="subnum">4.3</span>Stats lead. Quotes are a bonus.</h3><p class="sum-d">Why a sourced stat beats a testimonial, at a fraction of the work.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Real people do lift ads. Meta's research and district self-reports in 02 both say so, and partnership ads report 19% lower cost per acquisition. But testimonials trail offer-first banners in 2026 benchmarks, the same Meta study found "product plus context" 5.3x more likely to win on direct response, and across 231 TikTok brand-lift studies, engagement didn't predict recall. Most pro-UGC numbers come from platforms with a stake in them, and no one has published a controlled K-12 test.</p><blockquote class="litany">One sourced fact. One dated action. A real voice when the school already has one.</blockquote><p>Gathering quotes means interviews, releases and approvals for every person, at every school, every season. Stats carry most of the weight for a fraction of the work, and most already exist: report cards, fact sheets, staffing ratios, bus routes, awards.</p><p>Quotes still help when they arrive free: survey comments, newsletter features, a teacher's welcome letter. Use them verbatim, with the person's OK for paid ads. Don't commission new ones.</p>
+</div></details>
+<details class="sub-part" id="system"><summary><h3><span class="subnum">4.4</span>The Copy Entry Sheet, made robust</h3><p class="sum-d">Same buckets, same tabs, with the gaps closed.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>The sheet already has the right shape: one workbook per client, Intake before copy, locked Asset IDs, tokens, status, a QA tab and each bucket's rules. And the right instinct: "Production reads copy from this sheet only." These changes make it hold up across every client, channel and designer.</p>
+<h4>What the draft sheets are missing</h4>
+<p>From both workbooks, cell by cell.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Gap</th><th>Where it shows</th><th>The fix</th></tr></thead><tbody>
+<tr><td>No Target Trust edition</td><td>Only charter and district workbooks exist</td><td>A third workbook on the same tabs, with Trust rules, election fields in Intake and an informs-only QA check (4.7)</td></tr>
+<tr><td>Proof points have no source field</td><td>"Must have a source" is a note in Intake, not a column</td><td>Source, Year and Verified by columns on every proof point. Copy rows cite the proof point's token, so every fact traces back</td></tr>
+<tr><td>Intake doesn't match what clients send</td><td>Clients send fact sheets, report-card links, site copy, logos and photos. Intake has nowhere to log them, and "permission on file" doesn't say which photo</td><td>A Received list (what came in, when, where it's filed), photo rows with file name, subject and release, and optional quote rows</td></tr>
+<tr><td>Every proof point waits on the client</td><td>Sixteen proof-point slots, all marked "Must have a source"</td><td>Fill what's public first (report cards, district dashboards, the school's site), then ask the client for the rest. Two or three strong stats beat sixteen soft ones</td></tr>
+<tr><td>Tokens used but never defined</td><td><span class="tok">{{GRADE}}</span>, <span class="tok">{{SCHOOL_YEAR}}</span>, <span class="tok">{{CHILD_AGE}}</span> and <span class="tok">{{SPEAKABLE_URL}}</span> appear in copy rows, not in Intake. <span class="tok">{{LOTTERY_DATE}}</span> stands in for both the application deadline and the lottery in C-001. <span class="tok">{{EVENT_TYPE_DATE}}</span> holds two values</td><td>One token list on the Instructions tab, every token defined in Intake. Add <span class="tok">{{APP_DEADLINE}}</span>; split <span class="tok">{{EVENT_TYPE}}</span> and <span class="tok">{{EVENT_DATE}}</span></td></tr>
+<tr><td>No campaign stage</td><td>Rows don't name awareness, new mover, remarketing or lead</td><td>A locked Stage column, set with the Asset ID</td></tr>
+<tr><td>Few character limits</td><td>Only email bodies have word caps</td><td>A Limit column on every copy cell (search headline 30, Meta headline 40, search description 90), red past the limit</td></tr>
+<tr><td>Two emails, not three</td><td>E-001 and E-002</td><td>E-003 for non-openers, matching the sequence that already runs</td></tr>
+<tr><td>Print has one side</td><td>P-001, Side 1 only</td><td>Side 2 rows for the back: proof, dates, URL, QR code, mail panel</td></tr>
+<tr><td>Sample rows model what the rules forbid</td><td>"Top-Rated Public Schools" with no source, "Small classes. Caring teachers.", Title Case headlines</td><td>Rewrite them. Writers copy the example row, so it should be the best one</td></tr>
+</tbody></table></div>
+<h4>Three columns on every copy tab</h4>
+<p><b>Stage</b> says where the asset runs. <b>Leads with</b> picks the template: a stat by default, or a date, a letter, or a quote the school already has. <b>Handoff</b> holds what a designer needs beyond the copy: photos, sizes, template. Row D-002, as drafted and refined:</p>
+<div class="sheet scroll"><table class="stack"><thead><tr><th>D-002</th><th>As drafted</th><th>Refined</th></tr></thead><tbody>
+<tr><td>Stage</td><td>(none)</td><td class="new">Awareness</td></tr>
+<tr><td>Channel, size</td><td>Meta Awareness, Feed 1080x1080</td><td>Meta feed, 1080×1080 and 1080×1350</td></tr>
+<tr><td>Leads with</td><td>(none)</td><td class="new">Stat</td></tr>
+<tr><td>Headline</td><td>Your neighborhood school is enrolling now</td><td><span class="tok">{{PROOF_POINT_ELEM_1}}</span> (40 max)</td></tr>
+<tr><td>Primary text</td><td>Meet the teachers, tour the classrooms, and see why families choose {{SCHOOL_NAME}}.</td><td>Source: <span class="tok">{{PROOF_POINT_ELEM_1_SOURCE}}</span>. Tour <span class="tok">{{SCHOOL_NAME}}</span> on <span class="tok">{{EVENT_DATE}}</span>. (125 max)</td></tr>
+<tr><td>On-screen text</td><td>Now Enrolling {{GRADES}}</td><td>Kindergarten registration opens <span class="tok">{{REGISTRATION_DATE}}</span></td></tr>
+<tr><td>Visual direction</td><td>Real classroom photo, permission on file</td><td class="new">Photo: <span class="tok">{{PHOTO_2}}</span> (Intake row, release on file)</td></tr>
+<tr><td>Handoff</td><td>(none)</td><td class="new">Template: Meta stat. Brand folder, photo and sizes listed</td></tr>
+<tr><td>Status</td><td>Draft</td><td>In Review</td></tr>
+</tbody></table></div>
+<h4>The QA tab, extended</h4>
+<p>The four existing checks stay. Add:</p>
+<ul class="marks yes"><li>Every fact traces to an Intake proof point with a source and year</li><li>Any quote matches its source word for word and has the person's OK</li><li>Every photo is one the school sent, logged in Intake with a release, and unaltered</li><li>No cell over its limit; headlines in sentence case; one exclamation point at most</li><li>Urgency only with a real date or seat count</li><li>Trust rows inform and never ask for a vote (4.7)</li><li>Template color pairs unchanged, alt text written, captions on video</li><li>One headline color, logo smaller than the headline, no emoji as bullets</li></ul>
+</div></details>
+<details class="sub-part" id="files"><summary><h3><span class="subnum">4.5</span>A file system designers can run</h3><p class="sum-d">Folders in the order the work happens, and file names that trace back to the sheet.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Folders follow the order the work happens. The Asset ID ties copy to files: row D-002 becomes <span class="tok">lakeland_D-002_1080x1080_v02.jpg</span>, so anyone holding the file can find its approved copy.</p>
+<div class="codehead"><span class="meta">Folders and file names</span><button type="button" class="pill" data-copy="code2">Copy</button></div><pre id="code2">Target River/
+  _Templates/            one master per channel and size, in whichever app wins
+     Meta/  Display/  Print/  Email/  Video/  Landing page/
+  _Prompts/              one prompt per sheet tab, plus the bucket rules
+  _Champions/            best finals, each with a note on why it worked
+  Clients/
+     Lakeland SD/
+        1 From client/          everything they send, as received
+        2 Brand/                logo, colors, fonts, brand notes
+        3 Copy Entry Sheet/     Lakeland SD Copy Entry Sheet.xlsx
+        4 Photos/               Approved/   Waiting on release/
+        5 2027 Enrollment/      Working/   Review/   Final/
+        6 Archive/
+
+{client}_{Asset ID}_{size}_v{NN}.{ext}
+lakeland_D-002_1080x1080_v02.jpg
+lakeland_P-001-side2_6x11_v01.pdf</pre>
+<h4>What a designer gets for every asset</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Need</th><th>Where it lives</th></tr></thead><tbody>
+<tr><td>Final copy</td><td>The asset's row in the sheet, marked Approved. Nothing comes through chat, email or a doc</td></tr>
+<tr><td>Which layout</td><td>The row's Leads with column picks the template in _Templates</td></tr>
+<tr><td>Sizes</td><td>The row's Channel and size column</td></tr>
+<tr><td>Photos</td><td>File names in the row's Handoff column, all in 4 Photos/Approved</td></tr>
+<tr><td>Brand</td><td>2 Brand: logo, colors, fonts</td></tr>
+<tr><td>Where it goes</td><td>Working while in progress, Review for approval, Final when it ships</td></tr>
+</tbody></table></div>
+<p>If any of it is missing, the row isn't Approved yet.</p>
+<h4>Any app that reads a CSV</h4>
+<p>Adobe apps, Figma or Adobe Express can carry the templates. Whichever it is needs four things: locked master layouts, a brand swap per client, filling from the sheet's CSV (InDesign Data Merge, Express bulk create and Figma plugins all read it), and export to every size.</p>
+</div></details>
+<details class="sub-part" id="ai"><summary><h3><span class="subnum">4.6</span>Prompts write forty. A person ships four.</h3><p class="sum-d">Where AI helps, where it never goes, and the prompt that fills the sheet.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>The risk isn't parents spotting AI. Only 25% of Ipsos viewers were even somewhat sure a fully AI-made ad was AI. The risk is generic copy: human-made ads beat their AI versions by 14% on short-term sales and 17% on long-term brand. In September 2026, Stanford pulled campus banners after an AI edit swapped in a generated student. It made national news.</p><div class="two"><div><h4>Yes</h4><ul class="marks yes"><li>Copy options for the sheet</li><li>Resizes and layout</li><li>Script and storyboard drafts</li><li>Spanish first drafts, with a native-speaker reviewer</li><li>Alt text and captions, checked</li><li>Background extension on real photos</li></ul></div><div><h4>Never</h4><ul class="marks no"><li>Synthetic or altered students, staff or parents</li><li>AI-written testimonials or "representative" quotes</li><li>Changed campus facts, signs or buildings</li><li>Cloned voices of real people</li><li>Any photorealistic AI in Trust work</li><li>AI voiceover on Trust or Spanish spots</li></ul></div></div><p>Each sheet tab has a saved prompt in _Prompts. A writer pastes in Intake and gets twenty to forty options in the tab's columns. Quick checks run first: limits, the banned list, and whether every cited token exists. Then a person asks one question, would this fit another school?, and keeps three to five as Draft. Prompts are versioned, with a line on what changed.</p><div class="codehead"><span class="meta">Prompt skeleton</span><button type="button" class="pill" data-copy="code1">Copy</button></div><pre id="code1">&lt;role&gt;Copywriter for {{SCHOOL_NAME}}, {{CITY}}. Write like a neighbor who works there, not a brochure.&lt;/role&gt;
 &lt;bucket_rules&gt;{charter | district | trust-info rules, locked}&lt;/bucket_rules&gt;
-&lt;proof_bank&gt;{P-ID | claim | source | year | allowed channels}&lt;/proof_bank&gt;
-&lt;voice_bank&gt;{V-ID | first name, role | verbatim quote | release scope}&lt;/voice_bank&gt;
-&lt;champions&gt;{approved ads with why they worked}&lt;/champions&gt;
+&lt;intake&gt;{the client's Intake tab: tokens, proof points with source and year, dates, any quotes the school sent}&lt;/intake&gt;
+&lt;tab&gt;{Digital | Video | Audio | Print | Email}, columns and limits: {from the sheet}&lt;/tab&gt;
+&lt;champions&gt;{approved rows from _Champions, with why they worked}&lt;/champions&gt;
 &lt;anti_examples&gt;{rejected drafts with why}&lt;/anti_examples&gt;
 &lt;banned&gt;world-class, premier, top-rated (unsourced), future-ready, brighter future,
 nurturing, innovative, 21st-century, where every child thrives, journey, delve,
 "not just X but Y", rule-of-three adjective lists, em dashes, Title Case,
 more than one exclamation point, emoji as bullets, invented urgency&lt;/banned&gt;
 &lt;rules&gt;
-- Every factual claim cites a P-ID in brackets. No ID, don't say it.
-- Quotes come only from the voice bank, verbatim, with V-ID. Never write a quote.
+- Every factual claim cites its Intake token in brackets, like [PROOF_POINT_ELEM_1]. No token, don't say it.
+- Quotes come only from Intake, verbatim, with their token. Never write a quote.
+- Lead with what the row's Leads with column says: stat, date, letter or quote.
 - Prefer nouns a parent can picture (bus route 14, the robotics room).
 - If the line could run unchanged for another school, rewrite it.
 - Reading level 6th to 7th grade.
-&lt;/rules&gt;</pre></div><div class="sub-part" id="tools"><h3><span class="subnum">4.6</span>Figma stays the source of truth</h3><div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>Use</th><th>Cost, Dec 2026</th><th>Watch</th></tr></thead><tbody><tr><td data-l="Job">Master kits</td><td data-l="Use">Figma components, auto layout, a brand variable collection with one mode per client</td><td data-l="Cost, Dec 2026">$16/mo full seat</td><td data-l="Watch">Mode cap per collection unconfirmed (4 to 10); split by bucket if needed</td></tr><tr><td data-l="Job">Bulk statics</td><td data-l="Use">Figma Buzz bulk create from the intake XLSX, run by account staff</td><td data-l="Cost, Dec 2026">$3/mo Collab seat; free in beta</td><td data-l="Watch">Beta; images only via XLSX; CopyDoc plugin as fallback</td></tr><tr><td data-l="Job">HTML5, short MP4</td><td data-l="Use">Abyssale Suite through its Figma plugin</td><td data-l="Cost, Dec 2026">About $60/seat/mo</td><td data-l="Watch">Shared credits; video costs one per second</td></tr><tr><td data-l="Job">30s CTV</td><td data-l="Use">After Effects master driven by Templater, or Plainly for cloud renders</td><td data-l="Cost, Dec 2026">About $67.50 once / $69/mo</td><td data-l="Watch">Someone builds the master first</td></tr><tr><td data-l="Job">Landing pages</td><td data-l="Use">Framer or Webflow master, tokens mirroring the Figma modes</td><td data-l="Cost, Dec 2026">Per site</td><td data-l="Watch">Not Figma Sites: 100+ accessibility violations on Figma's own demos</td></tr><tr><td data-l="Job">Later pilot</td><td data-l="Use">Figma MCP write-to-canvas from Claude Code: duplicate and theme a kit from one intake row</td><td data-l="Cost, Dec 2026">Free in beta</td><td data-l="Watch">Pilot once the manual flow is stable</td></tr></tbody></table></div><div class="codehead"><span class="meta">Folders and file names</span><button type="button" class="pill" data-copy="code2">Copy</button></div><pre id="code2">TR_Creative_System/
-  00_Masters/   01_Prompts/   02_Compliance/   03_Champions/
+&lt;/rules&gt;
+&lt;output&gt;One option per line: Asset ID | each column, within its limit | tokens cited&lt;/output&gt;</pre>
+</div></details>
+<details class="sub-part" id="legal"><summary><h3><span class="subnum">4.7</span>Legal and compliance, built into the sheet</h3><p class="sum-d">Trust advocacy, election-ad platforms, photos, testimonials and accessibility.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>These rules live where the work happens: Intake fields, locked template slots and QA checks.</p>
+<p><b>Trust advocacy is the biggest exposure.</b> California bars district funds "for the purpose of urging the support or defeat of any ballot measure" (<a href="https://www.csba.org/LegislationAndLegal/Legal/~/media/Files/LegislationLegal/Legal/Guidelinespoliticalactivity2.ashx">CSBA</a>). Idaho bars public funds used "to advocate for or against a candidate or ballot measure" (<a href="https://legislature.idaho.gov/statutesrules/idstat/title74/t74ch6/sect74-604/">Idaho Code 74-604</a>). Washington weighs the "timing, tone, and tenor" of district messages (<a href="https://www.pdc.wa.gov/rules-enforcement/guidelines-restrictions/guidelines-school-districts-election-campaigns">WA PDC</a>) and fined Kennewick SD for levy messages that implied support. Oregon's school boards draw the line at one verb: "consider" informs, "approve" advocates (<a href="https://www.osba.org/election-faq/">OSBA</a>). "Lakeland Schools Need You!" is advocacy. So Trust gets two kits, district-funded informational and committee-funded advocacy, each with its own disclaimer.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Flag</th><th>The rule</th><th>Where it lives in the system</th></tr></thead><tbody>
+<tr><td>Trust advocacy</td><td>Public funds can inform, not persuade</td><td>Separate informational and committee workbooks. "Consider," not "approve." No "vote," "need you," exclamation points or urgency. Funding source and counsel sign-off in Intake</td></tr>
+<tr><td>Meta election ads</td><td>Any referendum or election-information ad needs advertiser authorization and "Paid for by." No ballot-initiative ads in or targeting Washington. Pre-election blackout windows (<a href="https://transparency.meta.com/policies/ad-standards/SIEP-advertising/SIEP/">Meta</a>)</td><td>Authorization started three weeks before launch; disclaimer slot locked in Trust templates; Washington plans built without Meta</td></tr>
+<tr><td>Google election ads</td><td>Local ballot-measure ads banned in Idaho, Nevada and New Jersey; state and local in Washington and Maryland (<a href="https://support.google.com/adspolicy/answer/6014595?hl=en">Google</a>)</td><td>A state field in Intake routes those clients to mail, CTV, local news and owned channels</td></tr>
+<tr><td>AI disclosure</td><td>Meta labels detected AI and requires disclosure of photorealistic AI in political ads; about 30 states regulate election deepfakes</td><td>No photorealistic AI anywhere in Trust work</td></tr>
+<tr><td>Student photos</td><td>FERPA directory-information limits, separate commercial-use opt-outs, state publicity rights (<a href="https://studentprivacy.ed.gov/faq/faqs-photos-and-videos-under-ferpa">US ED</a>)</td><td>A release specific to paid ads for every person, logged in Intake's photo rows. Opt-outs rechecked before each flight. No last names for minors. Targeting stays on parents</td></tr>
+<tr><td>Testimonials</td><td>FTC Endorsement Guides: honest opinions, actual experience, material connections disclosed. The 2024 rule bans fake testimonials, AI-generated people included (<a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers">FTC</a>)</td><td>Real quotes from Intake only, verbatim, with the speaker's OK. No composites. Typical experiences, not outliers</td></tr>
+<tr><td>Claims and scarcity</td><td>Unsourced superlatives and urgency that can't be backed up invite challenge</td><td>QA checks (4.4)</td></tr>
+<tr><td>Charter specifics</td><td>Tuition-free, public, lottery-based, open to all eligible students</td><td>The sheet's charter rules, locked on Instructions and QA</td></tr>
+<tr><td>Accessibility</td><td>ADA Title II web rule: WCAG 2.1 AA by April 26, 2027 for public entities serving 50,000 or more, April 26, 2028 for smaller ones</td><td>Live-text dates and buttons in email and landing pages, captions on all video, alt text, 4.5:1 contrast, accessible PDFs</td></tr>
+<tr><td>Language access</td><td>Title VI and EEOA duties remain, though federal guidance was rescinded. AI translation still misreads school terms</td><td>Spanish written with a native-speaker reviewer. Immigration topics stay out of ads</td></tr>
+</tbody></table></div>
+<p>Two things weren't reviewed and need counsel per client: Utah's and South Dakota's rules on district election communications, and which ADA population tier each district falls in.</p>
+</div></details>
+<details class="sub-part" id="test"><summary><h3><span class="subnum">4.8</span>Test it with the next client</h3><p class="sum-d">Three Meta arms, judged on cost per application.</p><span class="sum-i" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Three arms, so we learn whether the stat does the work or cutting the list does. Same audience, budget, landing page, dates and photo. Meta feed and Reels, awareness and remarketing.</p><div class="arms grid"><div><b>A</b><p>Today's benefit-list champion</p></div><div><b>B</b><p>Stat-led: one sourced fact, one date, no list</p></div><div><b>C</b><p>Same layout, the strongest benefit, no stat</p></div></div><p>Charters are judged on cost per application, districts on cost per registration, so the client reports counts from their enrollment system. Clicks are diagnostic only. If the next client is Trust, the test waits for the next enrollment client. Some fixes skip the test because the evidence already settles them: emoji bullets, false scarcity, Title Case, image-only emails. If B wins, Target River has a cost-per-application number competitors can't show.</p>
+</div></details>
 
-{CLIENT}/
-  00_Brand/   01_Intake/ (intake, proof_bank, voice_bank, asset_bank)
-  02_Assets/ (photos_cleared, photos_pending, video_raw, releases)
-  {YYYY}-{campaign}/  02_Working/  03_Review/  04_Final/{meta,gdn,pmax,email,print,ctv,lp}/  05_Archive/
-
-{client}_{bucket}_{campaign}_{stage}_{family}_{channel}_{WxH}_{variant}_v{NN}_{YYYYMMDD}.{ext}
-lakeland_dist_k27_rmk_voice_meta_1080x1350_b_v02_20261210.jpg
-
-bucket: chr dist trinfo trcmte   stage: awr nmv rmk lead   family: proof voice date letter facts</pre></div><div class="sub-part" id="test"><h3><span class="subnum">4.7</span>Test it this lottery season</h3><p>Three arms, not two, so we learn whether the voice does the work or cutting the list does. Same audience, budget, landing page, dates and, where possible, photo. Meta feed and Reels, remarketing and awareness, two charter and two district clients, January through March.</p><div class="arms"><div><b>A</b><p>Today's benefit-list champion</p></div><div><b>B</b><p>Voice hybrid: quote, one proof point, one date</p></div><div><b>C</b><p>Proof only: one sourced fact, no list, no quote</p></div></div><p>Judge charters on cost per submitted application, districts on cost per registration, so clients send counts back from their enrollment systems. Click-through is diagnostic only. Trust sits out round one. Some changes skip the test because the evidence already settles them: drop emoji bullets and unsupported scarcity, move to sentence case, make emails and landing pages accessible. If B and C both beat A, Target River has a published cost-per-application finding, the kind of number competitors are starting to sell on.</p></div><div class="sub-part" id="compliance"><h3><span class="subnum">4.8</span>Compliance shapes the kit before design does</h3><div class="scroll"><table class="stack"><thead><tr><th>Flag</th><th>Rule</th><th>Built into the system as</th></tr></thead><tbody><tr><td data-l="Flag">Bond and levy</td><td data-l="Rule">California, Idaho and Washington allow public money only for a fair, factual presentation. Washington's PDC has fined a district for levy messaging.</td><td data-l="Built into the system as">Two Trust kits. "Consider," not "approve." Flight volume matches the district's normal rhythm. A counsel sign-off field. Review bond-page site copy that mentions helping voters "vote YES."</td></tr><tr><td data-l="Flag">Meta</td><td data-l="Rule">Any referendum ad, even a factual one, is political: authorization and "Paid for by." No ballot-initiative ads in or targeting Washington.</td><td data-l="Built into the system as">Authorization started three or more weeks ahead; a locked disclaimer slot</td></tr><tr><td data-l="Flag">Google</td><td data-l="Rule">Local measure ads banned in Idaho, Nevada and New Jersey; state and local in Washington and Maryland</td><td data-l="Built into the system as">A state matrix in intake routes those clients to mail, CTV, local news and owned channels</td></tr><tr><td data-l="Flag">Student photos</td><td data-l="Rule">FERPA directory-information and commercial-use opt-outs; state publicity rights</td><td data-l="Built into the system as">Paid-ad release per person, opt-outs re-checked per flight, no last names for minors</td></tr><tr><td data-l="Flag">Testimonials</td><td data-l="Rule">FTC Endorsement Guides (2023) and the 2024 rule against fake and AI testimonials</td><td data-l="Built into the system as">Voice bank only, verbatim, re-approval for trims, connections disclosed</td></tr><tr><td data-l="Flag">ADA Title II</td><td data-l="Rule">WCAG 2.1 AA by April 26, 2027 for 50K+ populations, April 26, 2028 for smaller</td><td data-l="Built into the system as">Live text in emails and pages, captions, alt text, 4.5:1 contrast, accessible PDFs</td></tr></tbody></table></div><p>Utah and South Dakota ballot-measure law, and how districts map onto the ADA population tiers, need counsel per client.</p></div>
-<div class="sub-part" id="questions"><h3><span class="subnum">4.9</span>More questions</h3><ol class="qs"><li><q>Are Trust ads running under Meta and Google political authorization? Any Washington or Idaho measures this cycle?</q><span>Those states close paid social and search for local measures.</span></li><li><q>Do emails ship as live HTML text or as full-image renders?</q><span>Accessibility, deliverability and the Letter test.</span></li><li><q>How many clients, campaigns and sizes per season, and who fills in the Copy Entry Sheet today?</q><span>Sets seat counts, mode limits, and whether Buzz alone is enough.</span></li><li><q>Where does AI sit in production now? Do any clients have AI or photo-editing policies?</q><span>The starting guardrails.</span></li><li><q>Who builds landing pages, on what, and who owns accessibility?</q><span>Title II deadlines land in 2027 and 2028.</span></li></ol></div>
-<p class="caveat">Tool prices as of December 2026; several features are in beta. Nothing here is legal advice.</p>
 </section>
 </div>
 <footer class="signoff">
 <img class="sig sig-dark" src="img/sig-dark.png" alt="Zoe Allgaier signature"><img class="sig sig-light" src="img/sig-light.png" alt="">
 <p>Zoe Allgaier<span class="meta-sep" aria-hidden="true">–</span>zoeallgaier.com<span class="meta-sep" aria-hidden="true">–</span>December 10, 2026</p>
-<p class="meta">PDF editions of the executive summary, the facts and the full report accompany this page.</p>
 </footer>
 </article>
 </main>
@@ -564,6 +836,31 @@ bucket: chr dist trinfo trcmte   stage: awr nmv rmk lead   family: proof voice d
     catch (e) { b.textContent = 'Select to copy'; }
     setTimeout(() => { b.textContent = 'Copy'; }, 1800);
   }));
+
+  // —— 4.x parts open and close ——
+  const subs = [...document.querySelectorAll('details.sub-part')];
+  const toggle = document.getElementById('toggle-all');
+  const syncToggle = () => {
+    const all = subs.every(d => d.open);
+    toggle.textContent = all ? 'Close all' : 'Open all';
+    toggle.setAttribute('aria-pressed', String(all));
+  };
+  toggle.addEventListener('click', () => {
+    const open = !subs.every(d => d.open);
+    subs.forEach(d => { d.open = open; });
+    syncToggle();
+  });
+  subs.forEach(d => d.addEventListener('toggle', syncToggle));
+  const openFromHash = () => {
+    const d = document.getElementById(location.hash.slice(1));
+    if (d && d.matches('details.sub-part') && !d.open) { d.open = true; d.scrollIntoView({ block: 'start' }); }
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    const d = document.getElementById(a.getAttribute('href').slice(1));
+    if (d && d.matches('details.sub-part')) d.open = true;
+  }));
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 
   // —— Active section in the nav ——
   const navLinks = [...document.querySelectorAll('nav a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && a.getAttribute('href') !== '#top');
